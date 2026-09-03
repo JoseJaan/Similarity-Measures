@@ -19,26 +19,29 @@ RESULTS_DIR <- file.path(ROOT_DIR, "results")
 FIGURES_DIR <- file.path(ROOT_DIR, "figures")
 TABLES_DIR <- file.path(ROOT_DIR, "tables")
 
+## A contingência de cada conjunto, um CSV por conjunto. É o único resultado caro de
+## produzir, e não depende de nenhuma medida: acrescentar uma medida nova nunca exige
+## recalculá-la.
+CONTINGENCY_DIR <- file.path(RESULTS_DIR, "contingency")
+PROPERTIES_FILE <- file.path(RESULTS_DIR, "properties.csv")
 SELECTION_FILE <- file.path(RESULTS_DIR, "selection.csv")
-RUN_LOG_FILE <- file.path(RESULTS_DIR, "runs.csv")
 
-## As 107 medidas de GATTO (2021), usadas apenas no modo `--measures all`.
+## As 107 medidas de GATTO (2021), disponíveis por gatto_measures().
 SOURCE_MEASURES_FILE <- file.path(ROOT_DIR, "external", "gatto2021",
                                   "functions_measures_binary_data.R")
 
 OVERLEAF_IMGS_DIR <- Sys.getenv("SIMILARITY_OVERLEAF_IMGS", "")
 
-## Resolve o diretório do script em execução, para que os caminhos não dependam do
-## diretório de trabalho de quem chamou o `Rscript`.
-script_dir <- function() {
-  args <- commandArgs(trailingOnly = FALSE)
-  path <- sub("^--file=", "", grep("^--file=", args, value = TRUE))
-  if (length(path) > 0) dirname(normalizePath(path[1])) else normalizePath(getwd())
-}
+## Os módulos de src/, na ordem de dependência.
+MODULES <- c("datasets", "properties", "contingency", "measures", "statistics",
+             "data", "compare", "synthetic", "selection", "theme", "plots",
+             "tables", "reports")
 
-## Carrega módulos de src/ na ordem pedida.
+## Carrega módulos de src/. Sem argumento, carrega todos, na ordem de dependência.
 load_modules <- function(...) {
-  for (module in c(...)) {
+  modules <- c(...)
+  if (length(modules) == 0) modules <- MODULES
+  for (module in modules) {
     source(file.path(ROOT_DIR, "src", paste0(module, ".R")))
   }
 }
@@ -50,4 +53,10 @@ require_packages <- function(...) {
       stop("Pacote ", pkg, " nao encontrado.\nInstale com: install.packages(\"", pkg, "\")")
     }
   }
+}
+
+write_csv <- function(data, path) {
+  dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(data, path, row.names = FALSE, fileEncoding = "UTF-8")
+  invisible(path)
 }

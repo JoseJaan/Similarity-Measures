@@ -23,6 +23,16 @@ correlation <- function(M, method) {
   suppressWarnings(stats::cor(M, method = method, use = "pairwise.complete.obs"))
 }
 
+## Spearman entre dois vetores, indefinido quando faltam observações ou quando um dos
+## dois é constante. Devolver NA nesses casos evita o aviso de desvio padrão zero e
+## deixa a lacuna visível na tabela, em vez de virar um zero indistinguível de
+## ausência de associação.
+paired_spearman <- function(x, y) {
+  ok <- is.finite(x) & is.finite(y)
+  if (sum(ok) < 3 || stats::sd(x[ok]) == 0 || stats::sd(y[ok]) == 0) return(NA_real_)
+  suppressWarnings(stats::cor(x[ok], y[ok], method = "spearman"))
+}
+
 ## Distância de Wasserstein de ordem 1 entre duas amostras do mesmo tamanho, depois de
 ## levar cada medida para [0, 1]. Compara as distribuições, não os pares um a um.
 normalize_01 <- function(v) {

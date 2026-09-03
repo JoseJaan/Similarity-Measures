@@ -14,7 +14,7 @@ ROOT_DIR <- local({
   normalizePath(file.path(here, ".."), mustWork = TRUE)
 })
 source(file.path(ROOT_DIR, "config.R"))
-load_modules("properties", "datasets", "selection", "visualization", "tables")
+load_modules("properties", "datasets", "selection", "theme", "tables")
 
 USAGE <- "Uso: Rscript experiments/01-select-datasets.R [--k n]"
 
@@ -96,8 +96,7 @@ main <- function() {
   )
   utils::write.csv(table_, file.path(TABLES_DIR, "selecao-datasets-completa.csv"),
                    row.names = FALSE, fileEncoding = "UTF-8")
-  ## Lista canônica dos conjuntos do experimento, lida por 02-compute-similarities.R e
-  ## por 03-analyze.R.
+  ## Lista canônica dos conjuntos do experimento, lida por selected_datasets().
   dir.create(RESULTS_DIR, recursive = TRUE, showWarnings = FALSE)
   utils::write.csv(table_[, c("dataset", "domain", "labels", "cluster")], SELECTION_FILE,
                    row.names = FALSE, fileEncoding = "UTF-8")

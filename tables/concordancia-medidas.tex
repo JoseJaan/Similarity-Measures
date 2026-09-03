@@ -7,61 +7,84 @@
 		\hline
 		\linhadir{\bf Par de medidas} & \linhadir{\bf Pearson} & \linhadir{\bf Spearman} & \linhadir{\bf Kendall} & \linhadir{\bf MAE} & \linhadir{\bf Wasserstein} & \linhadir{\bf Topo} & \bf Spearman menos Pearson \\
 		\hline
+		Phi (Pearson-Heron I) x NMI (informação mútua) & 0,5089 & -0,5989 & -0,5442 & 0,3430 & 0,3423 & 0,7391 & -1,1078 \\
+		Sokal-Sneath V x NMI (informação mútua) & 0,6753 & 0,0646 & 0,0466 & 0,0843 & 0,0344 & 0,6000 & -0,6107 \\
+		Ochiai (cosseno) x NMI (informação mútua) & 0,6213 & 0,0597 & 0,0413 & 0,1117 & 0,0536 & 0,4286 & -0,5616 \\
+		Jaccard x NMI (informação mútua) & 0,6147 & 0,0624 & 0,0397 & 0,0515 & 0,0408 & 0,3793 & -0,5523 \\
+		Dice (Sorensen) x NMI (informação mútua) & 0,6144 & 0,0624 & 0,0397 & 0,0905 & 0,0702 & 0,3793 & -0,5521 \\
 		Russel-Rao x Yule Q & 0,3236 & 0,8680 & 0,6940 & 0,2707 & 0,2692 & 0,0526 & 0,5444 \\
+		Kulczynski II x NMI (informação mútua) & 0,5078 & 0,0392 & 0,0249 & 0,1499 & 0,0604 & 0,2903 & -0,4686 \\
+		Simpson (overlap) x NMI (informação mútua) & 0,4441 & 0,0253 & 0,0187 & 0,1470 & 0,0834 & 0,1765 & -0,4188 \\
 		Jaccard x Yule Q & 0,5480 & 0,9445 & 0,8142 & 0,2227 & 0,2216 & 0,1765 & 0,3965 \\
-		Russel-Rao x Simpson (overlap) & 0,5760 & 0,9412 & 0,8268 & 0,0896 & 0,0830 & 0,1429 & 0,3652 \\
+		Sokal-Sneath V x Phi (Pearson-Heron I) & 0,7871 & 0,4138 & 0,2889 & 0,2681 & 0,2681 & 0,8182 & -0,3732 \\
+		Simpson (overlap) x Russel-Rao & 0,5760 & 0,9412 & 0,8268 & 0,0896 & 0,0830 & 0,1429 & 0,3652 \\
 		Dice (Sorensen) x Yule Q & 0,6062 & 0,9445 & 0,8142 & 0,2060 & 0,2047 & 0,1765 & 0,3383 \\
 		Kulczynski II x Russel-Rao & 0,6226 & 0,9520 & 0,8414 & 0,0823 & 0,0823 & 0,2500 & 0,3294 \\
 		Ochiai (cosseno) x Phi (Pearson-Heron I) & 0,7014 & 0,3732 & 0,2875 & 0,2462 & 0,2401 & 0,5385 & -0,3282 \\
-		Phi (Pearson-Heron I) x Rogers-Tanimoto & 0,1155 & 0,4287 & 0,3117 & 0,3327 & 0,3026 & 0,0526 & 0,3132 \\
-		Phi (Pearson-Heron I) x Sokal-Michener & 0,1172 & 0,4287 & 0,3117 & 0,3681 & 0,3471 & 0,0526 & 0,3115 \\
+		Rogers-Tanimoto x Phi (Pearson-Heron I) & 0,1155 & 0,4287 & 0,3117 & 0,3327 & 0,3026 & 0,0526 & 0,3132 \\
 		Hamann x Phi (Pearson-Heron I) & 0,1172 & 0,4287 & 0,3117 & 0,3681 & 0,3471 & 0,0526 & 0,3115 \\
+		Sokal-Michener x Phi (Pearson-Heron I) & 0,1172 & 0,4287 & 0,3117 & 0,3681 & 0,3471 & 0,0526 & 0,3115 \\
 		Dice (Sorensen) x Phi (Pearson-Heron I) & 0,6615 & 0,3623 & 0,2879 & 0,2665 & 0,2616 & 0,4815 & -0,2992 \\
 		Jaccard x Phi (Pearson-Heron I) & 0,6459 & 0,3623 & 0,2879 & 0,3026 & 0,3019 & 0,4815 & -0,2836 \\
+		Russel-Rao x Sokal-Sneath V & 0,6654 & 0,9479 & 0,8359 & 0,0620 & 0,0549 & 0,3333 & 0,2824 \\
 		Kulczynski II x Phi (Pearson-Heron I) & 0,6602 & 0,3802 & 0,2763 & 0,2141 & 0,2022 & 0,3793 & -0,2800 \\
 		Ochiai (cosseno) x Yule Q & 0,6835 & 0,9553 & 0,8358 & 0,1912 & 0,1898 & 0,1765 & 0,2718 \\
 		Jaccard x Simpson (overlap) & 0,6567 & 0,9169 & 0,7696 & 0,0655 & 0,0398 & 0,2500 & 0,2602 \\
+		Yule Q x NMI (informação mútua) & 0,2945 & 0,0442 & 0,0323 & 0,2661 & 0,2531 & 0,1765 & -0,2503 \\
 		Simpson (overlap) x Yule Q & 0,6906 & 0,9337 & 0,8087 & 0,1723 & 0,1617 & 0,5385 & 0,2431 \\
-		Phi (Pearson-Heron I) x Simpson (overlap) & 0,6012 & 0,3778 & 0,2697 & 0,2105 & 0,1934 & 0,1765 & -0,2234 \\
+		Hamann x NMI (informação mútua) & -0,0598 & -0,2977 & -0,2082 & 0,7020 & 0,7019 & 0,0526 & -0,2379 \\
+		Sokal-Michener x NMI (informação mútua) & -0,0598 & -0,2977 & -0,2082 & 0,7020 & 0,7019 & 0,0526 & -0,2379 \\
+		Russel-Rao x NMI (informação mútua) & 0,3299 & 0,0939 & 0,0601 & 0,0375 & 0,0199 & 0,0811 & -0,2360 \\
+		Rogers-Tanimoto x NMI (informação mútua) & -0,0636 & -0,2977 & -0,2082 & 0,5869 & 0,5866 & 0,0526 & -0,2341 \\
+		Simpson (overlap) x Phi (Pearson-Heron I) & 0,6012 & 0,3778 & 0,2697 & 0,2105 & 0,1934 & 0,1765 & -0,2234 \\
 		Kulczynski II x Yule Q & 0,7213 & 0,9400 & 0,8067 & 0,1716 & 0,1701 & 0,2500 & 0,2187 \\
-		Rogers-Tanimoto x Russel-Rao & -0,3748 & -0,5899 & -0,4412 & 0,6006 & 0,5762 & 0,0000 & -0,2151 \\
-		Hamann x Russel-Rao & -0,3800 & -0,5899 & -0,4412 & 0,6848 & 0,6826 & 0,0000 & -0,2099 \\
+		Russel-Rao x Rogers-Tanimoto & -0,3748 & -0,5899 & -0,4412 & 0,6006 & 0,5762 & 0,0000 & -0,2151 \\
+		Russel-Rao x Hamann & -0,3800 & -0,5899 & -0,4412 & 0,6848 & 0,6826 & 0,0000 & -0,2099 \\
 		Russel-Rao x Sokal-Michener & -0,3800 & -0,5899 & -0,4412 & 0,6848 & 0,6826 & 0,0000 & -0,2099 \\
+		Sokal-Sneath V x Yule Q & 0,7566 & 0,9643 & 0,8547 & 0,1927 & 0,1919 & 0,2121 & 0,2077 \\
 		Dice (Sorensen) x Simpson (overlap) & 0,7155 & 0,9169 & 0,7696 & 0,0624 & 0,0279 & 0,2500 & 0,2014 \\
-		Hamann x Jaccard & -0,2734 & -0,4482 & -0,3249 & 0,6617 & 0,6615 & 0,0000 & -0,1748 \\
+		Sokal-Michener x Sokal-Sneath V & -0,2607 & -0,4397 & -0,3164 & 0,6278 & 0,6277 & 0,0526 & -0,1790 \\
+		Sokal-Sneath V x Hamann & -0,2607 & -0,4397 & -0,3164 & 0,6278 & 0,6277 & 0,0526 & -0,1790 \\
+		Jaccard x Hamann & -0,2734 & -0,4482 & -0,3249 & 0,6617 & 0,6615 & 0,0000 & -0,1748 \\
 		Jaccard x Sokal-Michener & -0,2734 & -0,4482 & -0,3249 & 0,6617 & 0,6615 & 0,0000 & -0,1748 \\
 		Ochiai (cosseno) x Russel-Rao & 0,7886 & 0,9584 & 0,8595 & 0,0516 & 0,0516 & 0,5385 & 0,1699 \\
 		Jaccard x Rogers-Tanimoto & -0,2789 & -0,4482 & -0,3249 & 0,5699 & 0,5472 & 0,0000 & -0,1693 \\
 		Dice (Sorensen) x Hamann & -0,2919 & -0,4482 & -0,3249 & 0,6247 & 0,6213 & 0,0000 & -0,1562 \\
 		Dice (Sorensen) x Sokal-Michener & -0,2919 & -0,4482 & -0,3249 & 0,6247 & 0,6213 & 0,0000 & -0,1562 \\
+		Rogers-Tanimoto x Sokal-Sneath V & -0,2891 & -0,4397 & -0,3164 & 0,5304 & 0,5125 & 0,0526 & -0,1505 \\
 		Dice (Sorensen) x Rogers-Tanimoto & -0,2981 & -0,4482 & -0,3249 & 0,5644 & 0,5412 & 0,0000 & -0,1501 \\
-		Ochiai (cosseno) x Simpson (overlap) & 0,8296 & 0,9699 & 0,8660 & 0,0470 & 0,0203 & 0,2903 & 0,1402 \\
+		Ochiai (cosseno) x Simpson (overlap) & 0,8296 & 0,9699 & 0,8660 & 0,0470 & 0,0203 & 0,2903 & 0,1403 \\
 		Jaccard x Kulczynski II & 0,8207 & 0,9458 & 0,8205 & 0,0517 & 0,0516 & 0,6000 & 0,1251 \\
+		Simpson (overlap) x Sokal-Sneath V & 0,8446 & 0,9607 & 0,8468 & 0,0452 & 0,0166 & 0,2903 & 0,1161 \\
 		Dice (Sorensen) x Russel-Rao & 0,8503 & 0,9524 & 0,8386 & 0,0349 & 0,0349 & 0,3793 & 0,1020 \\
 		Dice (Sorensen) x Kulczynski II & 0,8478 & 0,9458 & 0,8205 & 0,0475 & 0,0348 & 0,6000 & 0,0980 \\
 		Jaccard x Russel-Rao & 0,8588 & 0,9524 & 0,8386 & 0,0249 & 0,0214 & 0,3793 & 0,0936 \\
-		Hamann x Simpson (overlap) & -0,3841 & -0,4514 & -0,3270 & 0,5748 & 0,5466 & 0,0000 & -0,0673 \\
+		Simpson (overlap) x Hamann & -0,3841 & -0,4514 & -0,3270 & 0,5748 & 0,5466 & 0,0000 & -0,0673 \\
 		Simpson (overlap) x Sokal-Michener & -0,3841 & -0,4514 & -0,3270 & 0,5748 & 0,5466 & 0,0000 & -0,0673 \\
-		Rogers-Tanimoto x Simpson (overlap) & -0,3856 & -0,4514 & -0,3270 & 0,5340 & 0,4931 & 0,0000 & -0,0658 \\
-		Hamann x Kulczynski II & -0,3995 & -0,4545 & -0,3282 & 0,5783 & 0,5613 & 0,0526 & -0,0550 \\
+		Simpson (overlap) x Rogers-Tanimoto & -0,3856 & -0,4514 & -0,3270 & 0,5340 & 0,4931 & 0,0000 & -0,0658 \\
+		Kulczynski II x Hamann & -0,3995 & -0,4545 & -0,3282 & 0,5783 & 0,5613 & 0,0526 & -0,0550 \\
 		Kulczynski II x Sokal-Michener & -0,3995 & -0,4545 & -0,3282 & 0,5783 & 0,5613 & 0,0526 & -0,0550 \\
-		Hamann x Ochiai (cosseno) & -0,3969 & -0,4513 & -0,3279 & 0,6060 & 0,5997 & 0,0526 & -0,0544 \\
+		Ochiai (cosseno) x Hamann & -0,3969 & -0,4513 & -0,3279 & 0,6060 & 0,5997 & 0,0526 & -0,0544 \\
 		Ochiai (cosseno) x Sokal-Michener & -0,3969 & -0,4513 & -0,3279 & 0,6060 & 0,5997 & 0,0526 & -0,0544 \\
 		Kulczynski II x Rogers-Tanimoto & -0,4006 & -0,4545 & -0,3282 & 0,5271 & 0,4939 & 0,0526 & -0,0539 \\
 		Ochiai (cosseno) x Rogers-Tanimoto & -0,3975 & -0,4513 & -0,3279 & 0,5484 & 0,5246 & 0,0526 & -0,0539 \\
-		Kulczynski II x Ochiai (cosseno) & 0,9415 & 0,9809 & 0,9022 & 0,0281 & 0,0200 & 0,7391 & 0,0394 \\
+		Kulczynski II x Sokal-Sneath V & 0,9356 & 0,9789 & 0,8954 & 0,0261 & 0,0155 & 0,7391 & 0,0434 \\
+		Ochiai (cosseno) x Kulczynski II & 0,9415 & 0,9809 & 0,9022 & 0,0281 & 0,0200 & 0,7391 & 0,0394 \\
+		Jaccard x Sokal-Sneath V & 0,9497 & 0,9882 & 0,9182 & 0,0333 & 0,0329 & 0,6667 & 0,0386 \\
 		Hamann x Yule Q & -0,1918 & -0,2246 & -0,1386 & 0,4818 & 0,4603 & 0,0526 & -0,0328 \\
 		Sokal-Michener x Yule Q & -0,1918 & -0,2246 & -0,1386 & 0,4818 & 0,4603 & 0,0526 & -0,0328 \\
-		Phi (Pearson-Heron I) x Yule Q & 0,6552 & 0,6276 & 0,4933 & 0,2257 & 0,2179 & 0,5385 & -0,0276 \\
+		Yule Q x Phi (Pearson-Heron I) & 0,6552 & 0,6276 & 0,4933 & 0,2257 & 0,2179 & 0,5385 & -0,0276 \\
 		Jaccard x Ochiai (cosseno) & 0,9618 & 0,9890 & 0,9182 & 0,0266 & 0,0266 & 0,7391 & 0,0272 \\
-		Phi (Pearson-Heron I) x Russel-Rao & 0,3294 & 0,3094 & 0,2504 & 0,3255 & 0,3230 & 0,0811 & -0,0200 \\
-		Kulczynski II x Simpson (overlap) & 0,9761 & 0,9935 & 0,9499 & 0,0265 & 0,0169 & 0,6667 & 0,0173 \\
+		Russel-Rao x Phi (Pearson-Heron I) & 0,3294 & 0,3094 & 0,2504 & 0,3255 & 0,3230 & 0,0811 & -0,0200 \\
+		Simpson (overlap) x Kulczynski II & 0,9761 & 0,9935 & 0,9499 & 0,0265 & 0,0169 & 0,6667 & 0,0173 \\
+		Dice (Sorensen) x Sokal-Sneath V & 0,9751 & 0,9882 & 0,9182 & 0,0221 & 0,0165 & 0,6667 & 0,0131 \\
 		Dice (Sorensen) x Ochiai (cosseno) & 0,9778 & 0,9890 & 0,9182 & 0,0167 & 0,0149 & 0,7391 & 0,0112 \\
-		Dice (Sorensen) x Jaccard & 0,9913 & 1,0000 & 1,0000 & 0,0119 & 0,0119 & 1,0000 & 0,0087 \\
+		Jaccard x Dice (Sorensen) & 0,9913 & 1,0000 & 1,0000 & 0,0119 & 0,0119 & 1,0000 & 0,0087 \\
 		Rogers-Tanimoto x Yule Q & -0,2175 & -0,2246 & -0,1386 & 0,4401 & 0,4069 & 0,0526 & -0,0071 \\
-		Hamann x Rogers-Tanimoto & 0,9972 & 1,0000 & 1,0000 & 0,0534 & 0,0534 & 1,0000 & 0,0028 \\
-		Rogers-Tanimoto x Sokal-Michener & 0,9972 & 1,0000 & 1,0000 & 0,0534 & 0,0534 & 1,0000 & 0,0028 \\
-		Hamann x Sokal-Michener & 1,0000 & 1,0000 & 1,0000 & 0,0000 & 0,0000 & 1,0000 & 0,0000 \\
+		Ochiai (cosseno) x Sokal-Sneath V & 0,9940 & 0,9984 & 0,9771 & 0,0099 & 0,0064 & 0,9048 & 0,0043 \\
+		Rogers-Tanimoto x Hamann & 0,9972 & 1,0000 & 1,0000 & 0,0534 & 0,0534 & 1,0000 & 0,0028 \\
+		Sokal-Michener x Rogers-Tanimoto & 0,9972 & 1,0000 & 1,0000 & 0,0534 & 0,0534 & 1,0000 & 0,0028 \\
+		Sokal-Michener x Hamann & 1,0000 & 1,0000 & 1,0000 & 0,0000 & 0,0000 & 1,0000 & 0,0000 \\
 		\hline
 	\end{tabular}
 	\vspace{0.3cm}

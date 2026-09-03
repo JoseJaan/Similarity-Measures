@@ -9,6 +9,7 @@ FAMILY_COLORS <- c(
   "Casamento" = "#eb6834",
   "Inclusiva" = "#1baf7a",
   "Correlação" = "#4a3aa7",
+  "Informação" = "#c2298a",
   "Sem classificação" = "#898781"
 )
 
@@ -88,11 +89,13 @@ compact_label <- function(v) {
   formatC(v, format = "fg", digits = 3, decimal.mark = ",")
 }
 
+## O destino das figuras. Vem pronto de config.R, então nenhuma função precisa de
+## configuração prévia para ser chamada do console.
 OUTPUT <- new.env(parent = emptyenv())
+OUTPUT$total <- 0
 
 ## `overleaf_dir` vazio, ou inexistente, desliga o espelhamento das figuras.
-configure_output <- function(figures_dir, overleaf_dir = "") {
-  dir.create(figures_dir, recursive = TRUE, showWarnings = FALSE)
+configure_output <- function(figures_dir = FIGURES_DIR, overleaf_dir = OVERLEAF_IMGS_DIR) {
   OUTPUT$figures <- figures_dir
   OUTPUT$overleaf <- if (nzchar(overleaf_dir) && dir.exists(overleaf_dir)) {
     overleaf_dir
@@ -103,7 +106,12 @@ configure_output <- function(figures_dir, overleaf_dir = "") {
   invisible(OUTPUT)
 }
 
+## Grava a figura em PDF. Só é chamada quando se quer o arquivo: as funções plot_*
+## devolvem o objeto e não escrevem nada por conta própria.
 save_figure <- function(p, name, width_cm = 15, height_cm = 9) {
+  if (is.null(OUTPUT$figures)) configure_output()
+  dir.create(OUTPUT$figures, recursive = TRUE, showWarnings = FALSE)
+
   ## Sem a quebra manual o rodapé é cortado na borda direita do PDF.
   caption <- p$labels$caption
   if (!is.null(caption) && is.character(caption) && nzchar(caption)) {

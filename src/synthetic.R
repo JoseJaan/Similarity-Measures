@@ -1,4 +1,4 @@
-## Experimento controlado sobre tabelas de contingência sintéticas.
+## Grades de contingência sintéticas para os experimentos controlados.
 ##
 ## Nos dados reais, esparsidade, frequência dos rótulos e força da associação variam
 ## juntas, e não dá para separar o efeito de cada uma. Aqui as três são fixadas por
@@ -9,18 +9,27 @@
 ## A associação é parametrizada pela razão de chances, expressa como Q de Yule, que vale
 ## 0 sob independência e tende a mais ou menos 1 conforme a dependência. Assim o eixo do
 ## experimento é a própria grandeza que se quer isolar.
+##
+## Toda grade sai no mesmo formato da contingência de um dataset real, com as colunas
+## a, b, c, d e n, então entra em `similarities()` e nas mesmas figuras:
+##
+##   sim <- similarities(controlled_grid(), c("jaccard", "phi"))
+##   plot_curve(sim, "p_i", colour = "q", log_x = TRUE)
 
 SYNTHETIC_N <- 1000
 FREQUENCIES <- c(0.01, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50)
 ASSOCIATIONS <- c(-0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9)
 
+## O cenário F repete a força de associação do E com rótulos vinte vezes mais raros. É
+## onde Phi e NMI mais divergem: a associação é igualmente forte e igualmente negativa,
+## mas a raridade muda quanta informação um rótulo carrega sobre o outro.
 SCENARIOS <- data.frame(
   scenario = c("A. Alta coocorrência", "B. Alta ausência conjunta",
                "C. Rótulos independentes", "D. Associação positiva",
-               "E. Associação negativa"),
-  p_i = c(0.40, 0.02, 0.20, 0.20, 0.20),
-  p_j = c(0.40, 0.02, 0.20, 0.20, 0.20),
-  q = c(0.95, 0.95, 0, 0.6, -0.6),
+               "E. Associação negativa", "F. Associação negativa, rótulos raros"),
+  p_i = c(0.40, 0.02, 0.20, 0.20, 0.20, 0.01),
+  p_j = c(0.40, 0.02, 0.20, 0.20, 0.20, 0.01),
+  q = c(0.95, 0.95, 0, 0.6, -0.6, -0.6),
   stringsAsFactors = FALSE
 )
 
@@ -48,7 +57,19 @@ cooccurrence_for <- function(n, p_i, p_j, ratio) {
 
 yule_ratio <- function(q) (1 + q) / (1 - q)
 
-## Uma linha por combinação de marginais e associação, com a contingência exata.
+## Completa b, c e d a partir de a e das marginais, e descarta as combinações
+## impossíveis.
+grid_contingency <- function(grid, n) {
+  grid$b <- n * grid$p_i - grid$a
+  grid$c <- n * grid$p_j - grid$a
+  grid$d <- n - grid$a - grid$b - grid$c
+  grid$n <- n
+  grid[stats::complete.cases(grid[, c("a", "b", "c", "d")]) &
+         grid$a >= -1e-9 & grid$b >= -1e-9 & grid$c >= -1e-9 & grid$d >= -1e-9,
+       , drop = FALSE]
+}
+
+## Frequências e associação varrendo a grade completa.
 controlled_grid <- function(n = SYNTHETIC_N, frequencies = FREQUENCIES,
                             associations = ASSOCIATIONS) {
   grid <- expand.grid(p_i = frequencies, p_j = frequencies, q = associations,
@@ -58,38 +79,48 @@ controlled_grid <- function(n = SYNTHETIC_N, frequencies = FREQUENCIES,
   grid_contingency(grid, n)
 }
 
-grid_contingency <- function(grid, n) {
-  grid$b <- n * grid$p_i - grid$a
-  grid$c <- n * grid$p_j - grid$a
-  grid$d <- n - grid$a - grid$b - grid$c
-  grid$n <- n
-  grid$local_sparsity <- grid$d / n
-  grid[stats::complete.cases(grid[, c("a", "b", "c", "d")]) &
-         grid$a >= -1e-9 & grid$b >= -1e-9 & grid$c >= -1e-9 & grid$d >= -1e-9,
-       , drop = FALSE]
-}
-
-## Aplica as medidas curadas a uma grade já montada.
-apply_measures <- function(grid, registry = CURATED_REGISTRY) {
-  do.call(rbind, lapply(registry, function(m) {
-    cbind(grid, measure = m$id, measure_name = m$name,
-          family = m$family, value = compute_measure(m, grid),
-          stringsAsFactors = FALSE)
-  }))
-}
-
-scenario_table <- function(n = SYNTHETIC_N, scenarios = SCENARIOS) {
+## Os seis cenários nomeados, um por linha.
+scenario_grid <- function(n = SYNTHETIC_N, scenarios = SCENARIOS) {
   grid <- scenarios
   grid$a <- mapply(cooccurrence_for, n, grid$p_i, grid$p_j, yule_ratio(grid$q))
-  grid <- grid_contingency(grid, n)
-  values <- apply_measures(grid)
+  grid_contingency(grid, n)
+}
 
-  wide <- data.frame(scenario = grid$scenario,
-                     a = round(grid$a), b = round(grid$b),
-                     c = round(grid$c), d = round(grid$d),
-                     stringsAsFactors = FALSE)
-  for (m in CURATED_REGISTRY) {
-    wide[[m$name]] <- values$value[values$measure == m$id]
-  }
-  wide
+## d puro: (a, b, c) ficam fixos e só se acrescentam instâncias em que nenhum dos dois
+## rótulos aparece. As coocorrências e as ocorrências isoladas são exatamente as mesmas
+## em toda a curva, então qualquer variação no valor de uma medida é resposta ao tamanho
+## do conjunto, não à relação entre os rótulos.
+##
+## A previsão é exata: as medidas que não contêm d na fórmula ficam constantes, e as
+## demais se movem. A figura mostra para onde.
+ABSENCE_BASE <- list(a = 20, b = 30, c = 30)
+ABSENCE_MAX <- 10000
+
+absence_grid <- function(base = ABSENCE_BASE, max_absence = ABSENCE_MAX) {
+  added <- unique(round(c(0, exp(seq(log(1), log(max_absence), length.out = 80)))))
+  data.frame(a = base$a, b = base$b, c = base$c, d = added, added = added,
+             n = base$a + base$b + base$c + added)
+}
+
+## Discordância: n e a ficam fixos, e a discordância s = b + c varia em magnitude e em
+## repartição entre b e c, com d absorvendo o resto. Duas perguntas de uma vez.
+##
+## Toda medida do registro é simétrica em b e c, o que não é o mesmo que ser indiferente
+## à repartição: Jaccard e Sokal-Michener dependem apenas da soma, enquanto Ochiai e
+## Sokal-Sneath V dependem do produto das marginais e por isso respondem ao
+## desbalanceamento entre os dois rótulos.
+DISAGREEMENT_N <- 1000
+DISAGREEMENT_A <- 50
+DISAGREEMENT_TOTALS <- c(50, 100, 200, 400)
+
+disagreement_grid <- function(n = DISAGREEMENT_N, a = DISAGREEMENT_A,
+                              totals = DISAGREEMENT_TOTALS) {
+  grid <- expand.grid(split = seq(0, 0.5, length.out = 51), s = totals,
+                      KEEP.OUT.ATTRS = FALSE)
+  grid$a <- a
+  grid$b <- grid$s * grid$split
+  grid$c <- grid$s * (1 - grid$split)
+  grid$d <- n - a - grid$s
+  grid$n <- n
+  grid[grid$d >= 0, , drop = FALSE]
 }

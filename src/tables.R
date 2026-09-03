@@ -1,12 +1,20 @@
 ## Gravação das tabelas em CSV e em LaTeX, nos ambientes table e quadro do templufla.
 
+## O destino vem pronto de config.R, então nenhuma funcao precisa de configuracao previa
+## para ser chamada do console.
 TABLE_CONFIG <- new.env(parent = emptyenv())
+TABLE_CONFIG$total <- 0
 
-configure_tables <- function(tables_dir) {
-  dir.create(tables_dir, recursive = TRUE, showWarnings = FALSE)
+configure_tables <- function(tables_dir = TABLES_DIR) {
   TABLE_CONFIG$dir <- tables_dir
   TABLE_CONFIG$total <- 0
   invisible(tables_dir)
+}
+
+table_dir <- function() {
+  if (is.null(TABLE_CONFIG$dir)) configure_tables()
+  dir.create(TABLE_CONFIG$dir, recursive = TRUE, showWarnings = FALSE)
+  TABLE_CONFIG$dir
 }
 
 escape_latex <- function(x) {
@@ -61,12 +69,23 @@ table_header <- function(labels, with_rule) {
   paste0("\t\t", paste(cells, collapse = " & "), " \\\\")
 }
 
-save_table <- function(data, name, caption, column_labels = NULL,
-                       align = NULL, digits = 4, type = "table",
-                       size = NULL, source_note = "Elaborado pelo autor.") {
-  utils::write.csv(data, file.path(TABLE_CONFIG$dir, paste0(name, ".csv")),
+## O que descreve a tabela vem por padrao dos atributos postos por described(), em
+## src/reports.R, de modo que save_table(table_summary(sim), "resumo-medidas") baste.
+save_table <- function(data, name,
+                       caption = attr(data, "caption"),
+                       column_labels = attr(data, "column_labels"),
+                       align = attr(data, "align"),
+                       digits = attr(data, "digits"),
+                       type = attr(data, "type"),
+                       size = attr(data, "size"),
+                       source_note = "Elaborado pelo autor.") {
+  directory <- table_dir()
+  utils::write.csv(data, file.path(directory, paste0(name, ".csv")),
                    row.names = FALSE, fileEncoding = "UTF-8")
 
+  if (is.null(caption)) caption <- name
+  if (is.null(digits)) digits <- 4
+  if (is.null(type)) type <- "table"
   if (is.null(column_labels)) column_labels <- names(data)
   if (is.null(align)) {
     align <- ifelse(vapply(data, is.numeric, logical(1)), "r", "l")
@@ -113,7 +132,7 @@ save_table <- function(data, name, caption, column_labels = NULL,
     )
   }
 
-  writeLines(lines, file.path(TABLE_CONFIG$dir, paste0(name, ".tex")), useBytes = TRUE)
+  writeLines(lines, file.path(directory, paste0(name, ".tex")), useBytes = TRUE)
   TABLE_CONFIG$total <- TABLE_CONFIG$total + 1
   cat("  tabela ", name, "\n", sep = "")
   invisible(name)

@@ -1,0 +1,172 @@
+"i","j","label_i","label_j","a","b","c","d","n"
+1,2,"Brown Creeper","Pacific Wren",0,14,81,550,645
+1,3,"Brown Creeper","Pacific-slope Flycatcher",2,12,44,587,645
+2,3,"Pacific Wren","Pacific-slope Flycatcher",12,69,34,530,645
+1,4,"Brown Creeper","Red-breasted Nuthatch",0,14,9,622,645
+2,4,"Pacific Wren","Red-breasted Nuthatch",0,81,9,555,645
+3,4,"Pacific-slope Flycatcher","Red-breasted Nuthatch",2,44,7,592,645
+1,5,"Brown Creeper","Dark-eyed Junco",0,14,20,611,645
+2,5,"Pacific Wren","Dark-eyed Junco",0,81,20,544,645
+3,5,"Pacific-slope Flycatcher","Dark-eyed Junco",2,44,18,581,645
+4,5,"Red-breasted Nuthatch","Dark-eyed Junco",0,9,20,616,645
+1,6,"Brown Creeper","Olive-sided Flycatcher",1,13,13,618,645
+2,6,"Pacific Wren","Olive-sided Flycatcher",2,79,12,552,645
+3,6,"Pacific-slope Flycatcher","Olive-sided Flycatcher",3,43,11,588,645
+4,6,"Red-breasted Nuthatch","Olive-sided Flycatcher",1,8,13,623,645
+5,6,"Dark-eyed Junco","Olive-sided Flycatcher",0,20,14,611,645
+1,7,"Brown Creeper","Hermit Thrush",0,14,47,584,645
+2,7,"Pacific Wren","Hermit Thrush",1,80,46,518,645
+3,7,"Pacific-slope Flycatcher","Hermit Thrush",5,41,42,557,645
+4,7,"Red-breasted Nuthatch","Hermit Thrush",0,9,47,589,645
+5,7,"Dark-eyed Junco","Hermit Thrush",7,13,40,585,645
+6,7,"Olive-sided Flycatcher","Hermit Thrush",5,9,42,589,645
+1,8,"Brown Creeper","Chestnut-backed Chickadee",3,11,37,594,645
+2,8,"Pacific Wren","Chestnut-backed Chickadee",6,75,34,530,645
+3,8,"Pacific-slope Flycatcher","Chestnut-backed Chickadee",6,40,34,565,645
+4,8,"Red-breasted Nuthatch","Chestnut-backed Chickadee",2,7,38,598,645
+5,8,"Dark-eyed Junco","Chestnut-backed Chickadee",3,17,37,588,645
+6,8,"Olive-sided Flycatcher","Chestnut-backed Chickadee",1,13,39,592,645
+7,8,"Hermit Thrush","Chestnut-backed Chickadee",5,42,35,563,645
+1,9,"Brown Creeper","Varied Thrush",4,10,57,574,645
+2,9,"Pacific Wren","Varied Thrush",6,75,55,509,645
+3,9,"Pacific-slope Flycatcher","Varied Thrush",14,32,47,552,645
+4,9,"Red-breasted Nuthatch","Varied Thrush",3,6,58,578,645
+5,9,"Dark-eyed Junco","Varied Thrush",5,15,56,569,645
+6,9,"Olive-sided Flycatcher","Varied Thrush",1,13,60,571,645
+7,9,"Hermit Thrush","Varied Thrush",3,44,58,540,645
+8,9,"Chestnut-backed Chickadee","Varied Thrush",7,33,54,551,645
+1,10,"Brown Creeper","Hermit Warbler",3,11,50,581,645
+2,10,"Pacific Wren","Hermit Warbler",5,76,48,516,645
+3,10,"Pacific-slope Flycatcher","Hermit Warbler",6,40,47,552,645
+4,10,"Red-breasted Nuthatch","Hermit Warbler",0,9,53,583,645
+5,10,"Dark-eyed Junco","Hermit Warbler",4,16,49,576,645
+6,10,"Olive-sided Flycatcher","Hermit Warbler",4,10,49,582,645
+7,10,"Hermit Thrush","Hermit Warbler",6,41,47,551,645
+8,10,"Chestnut-backed Chickadee","Hermit Warbler",4,36,49,556,645
+9,10,"Varied Thrush","Hermit Warbler",6,55,47,537,645
+1,11,"Brown Creeper","Swainson's Thrush",0,14,103,528,645
+2,11,"Pacific Wren","Swainson's Thrush",18,63,85,479,645
+3,11,"Pacific-slope Flycatcher","Swainson's Thrush",11,35,92,507,645
+4,11,"Red-breasted Nuthatch","Swainson's Thrush",0,9,103,533,645
+5,11,"Dark-eyed Junco","Swainson's Thrush",10,10,93,532,645
+6,11,"Olive-sided Flycatcher","Swainson's Thrush",5,9,98,533,645
+7,11,"Hermit Thrush","Swainson's Thrush",18,29,85,513,645
+8,11,"Chestnut-backed Chickadee","Swainson's Thrush",9,31,94,511,645
+9,11,"Varied Thrush","Swainson's Thrush",24,37,79,505,645
+10,11,"Hermit Warbler","Swainson's Thrush",11,42,92,500,645
+1,12,"Brown Creeper","Hammond's Flycatcher",0,14,28,603,645
+2,12,"Pacific Wren","Hammond's Flycatcher",13,68,15,549,645
+3,12,"Pacific-slope Flycatcher","Hammond's Flycatcher",2,44,26,573,645
+4,12,"Red-breasted Nuthatch","Hammond's Flycatcher",0,9,28,608,645
+5,12,"Dark-eyed Junco","Hammond's Flycatcher",1,19,27,598,645
+6,12,"Olive-sided Flycatcher","Hammond's Flycatcher",0,14,28,603,645
+7,12,"Hermit Thrush","Hammond's Flycatcher",0,47,28,570,645
+8,12,"Chestnut-backed Chickadee","Hammond's Flycatcher",2,38,26,579,645
+9,12,"Varied Thrush","Hammond's Flycatcher",3,58,25,559,645
+10,12,"Hermit Warbler","Hammond's Flycatcher",3,50,25,567,645
+11,12,"Swainson's Thrush","Hammond's Flycatcher",4,99,24,518,645
+1,13,"Brown Creeper","Western Tanager",0,14,33,598,645
+2,13,"Pacific Wren","Western Tanager",12,69,21,543,645
+3,13,"Pacific-slope Flycatcher","Western Tanager",1,45,32,567,645
+4,13,"Red-breasted Nuthatch","Western Tanager",0,9,33,603,645
+5,13,"Dark-eyed Junco","Western Tanager",1,19,32,593,645
+6,13,"Olive-sided Flycatcher","Western Tanager",4,10,29,602,645
+7,13,"Hermit Thrush","Western Tanager",5,42,28,570,645
+8,13,"Chestnut-backed Chickadee","Western Tanager",6,34,27,578,645
+9,13,"Varied Thrush","Western Tanager",2,59,31,553,645
+10,13,"Hermit Warbler","Western Tanager",1,52,32,560,645
+11,13,"Swainson's Thrush","Western Tanager",8,95,25,517,645
+12,13,"Hammond's Flycatcher","Western Tanager",6,22,27,590,645
+1,14,"Brown Creeper","Black-headed Grosbeak",0,14,9,622,645
+2,14,"Pacific Wren","Black-headed Grosbeak",0,81,9,555,645
+3,14,"Pacific-slope Flycatcher","Black-headed Grosbeak",0,46,9,590,645
+4,14,"Red-breasted Nuthatch","Black-headed Grosbeak",0,9,9,627,645
+5,14,"Dark-eyed Junco","Black-headed Grosbeak",0,20,9,616,645
+6,14,"Olive-sided Flycatcher","Black-headed Grosbeak",0,14,9,622,645
+7,14,"Hermit Thrush","Black-headed Grosbeak",1,46,8,590,645
+8,14,"Chestnut-backed Chickadee","Black-headed Grosbeak",0,40,9,596,645
+9,14,"Varied Thrush","Black-headed Grosbeak",0,61,9,575,645
+10,14,"Hermit Warbler","Black-headed Grosbeak",2,51,7,585,645
+11,14,"Swainson's Thrush","Black-headed Grosbeak",2,101,7,535,645
+12,14,"Hammond's Flycatcher","Black-headed Grosbeak",0,28,9,608,645
+13,14,"Western Tanager","Black-headed Grosbeak",0,33,9,603,645
+1,15,"Brown Creeper","Golden Crowned Kinglet",1,13,36,595,645
+2,15,"Pacific Wren","Golden Crowned Kinglet",5,76,32,532,645
+3,15,"Pacific-slope Flycatcher","Golden Crowned Kinglet",6,40,31,568,645
+4,15,"Red-breasted Nuthatch","Golden Crowned Kinglet",0,9,37,599,645
+5,15,"Dark-eyed Junco","Golden Crowned Kinglet",2,18,35,590,645
+6,15,"Olive-sided Flycatcher","Golden Crowned Kinglet",0,14,37,594,645
+7,15,"Hermit Thrush","Golden Crowned Kinglet",4,43,33,565,645
+8,15,"Chestnut-backed Chickadee","Golden Crowned Kinglet",1,39,36,569,645
+9,15,"Varied Thrush","Golden Crowned Kinglet",16,45,21,563,645
+10,15,"Hermit Warbler","Golden Crowned Kinglet",3,50,34,558,645
+11,15,"Swainson's Thrush","Golden Crowned Kinglet",17,86,20,522,645
+12,15,"Hammond's Flycatcher","Golden Crowned Kinglet",0,28,37,580,645
+13,15,"Western Tanager","Golden Crowned Kinglet",3,30,34,578,645
+14,15,"Black-headed Grosbeak","Golden Crowned Kinglet",5,4,32,604,645
+1,16,"Brown Creeper","Warbling Vireo",0,14,17,614,645
+2,16,"Pacific Wren","Warbling Vireo",0,81,17,547,645
+3,16,"Pacific-slope Flycatcher","Warbling Vireo",1,45,16,583,645
+4,16,"Red-breasted Nuthatch","Warbling Vireo",0,9,17,619,645
+5,16,"Dark-eyed Junco","Warbling Vireo",3,17,14,611,645
+6,16,"Olive-sided Flycatcher","Warbling Vireo",0,14,17,614,645
+7,16,"Hermit Thrush","Warbling Vireo",0,47,17,581,645
+8,16,"Chestnut-backed Chickadee","Warbling Vireo",1,39,16,589,645
+9,16,"Varied Thrush","Warbling Vireo",5,56,12,572,645
+10,16,"Hermit Warbler","Warbling Vireo",0,53,17,575,645
+11,16,"Swainson's Thrush","Warbling Vireo",9,94,8,534,645
+12,16,"Hammond's Flycatcher","Warbling Vireo",0,28,17,600,645
+13,16,"Western Tanager","Warbling Vireo",0,33,17,595,645
+14,16,"Black-headed Grosbeak","Warbling Vireo",0,9,17,619,645
+15,16,"Golden Crowned Kinglet","Warbling Vireo",2,35,15,593,645
+1,17,"Brown Creeper","MacGillivray's Warbler",0,14,6,625,645
+2,17,"Pacific Wren","MacGillivray's Warbler",0,81,6,558,645
+3,17,"Pacific-slope Flycatcher","MacGillivray's Warbler",0,46,6,593,645
+4,17,"Red-breasted Nuthatch","MacGillivray's Warbler",0,9,6,630,645
+5,17,"Dark-eyed Junco","MacGillivray's Warbler",0,20,6,619,645
+6,17,"Olive-sided Flycatcher","MacGillivray's Warbler",0,14,6,625,645
+7,17,"Hermit Thrush","MacGillivray's Warbler",0,47,6,592,645
+8,17,"Chestnut-backed Chickadee","MacGillivray's Warbler",1,39,5,600,645
+9,17,"Varied Thrush","MacGillivray's Warbler",0,61,6,578,645
+10,17,"Hermit Warbler","MacGillivray's Warbler",2,51,4,588,645
+11,17,"Swainson's Thrush","MacGillivray's Warbler",1,102,5,537,645
+12,17,"Hammond's Flycatcher","MacGillivray's Warbler",0,28,6,611,645
+13,17,"Western Tanager","MacGillivray's Warbler",0,33,6,606,645
+14,17,"Black-headed Grosbeak","MacGillivray's Warbler",1,8,5,631,645
+15,17,"Golden Crowned Kinglet","MacGillivray's Warbler",1,36,5,603,645
+16,17,"Warbling Vireo","MacGillivray's Warbler",0,17,6,622,645
+1,18,"Brown Creeper","Stellar's Jay",0,14,10,621,645
+2,18,"Pacific Wren","Stellar's Jay",2,79,8,556,645
+3,18,"Pacific-slope Flycatcher","Stellar's Jay",0,46,10,589,645
+4,18,"Red-breasted Nuthatch","Stellar's Jay",0,9,10,626,645
+5,18,"Dark-eyed Junco","Stellar's Jay",0,20,10,615,645
+6,18,"Olive-sided Flycatcher","Stellar's Jay",0,14,10,621,645
+7,18,"Hermit Thrush","Stellar's Jay",0,47,10,588,645
+8,18,"Chestnut-backed Chickadee","Stellar's Jay",0,40,10,595,645
+9,18,"Varied Thrush","Stellar's Jay",0,61,10,574,645
+10,18,"Hermit Warbler","Stellar's Jay",0,53,10,582,645
+11,18,"Swainson's Thrush","Stellar's Jay",1,102,9,533,645
+12,18,"Hammond's Flycatcher","Stellar's Jay",0,28,10,607,645
+13,18,"Western Tanager","Stellar's Jay",0,33,10,602,645
+14,18,"Black-headed Grosbeak","Stellar's Jay",0,9,10,626,645
+15,18,"Golden Crowned Kinglet","Stellar's Jay",0,37,10,598,645
+16,18,"Warbling Vireo","Stellar's Jay",1,16,9,619,645
+17,18,"MacGillivray's Warbler","Stellar's Jay",0,6,10,629,645
+1,19,"Brown Creeper","Common Nighthawk",0,14,26,605,645
+2,19,"Pacific Wren","Common Nighthawk",1,80,25,539,645
+3,19,"Pacific-slope Flycatcher","Common Nighthawk",0,46,26,573,645
+4,19,"Red-breasted Nuthatch","Common Nighthawk",0,9,26,610,645
+5,19,"Dark-eyed Junco","Common Nighthawk",0,20,26,599,645
+6,19,"Olive-sided Flycatcher","Common Nighthawk",0,14,26,605,645
+7,19,"Hermit Thrush","Common Nighthawk",1,46,25,573,645
+8,19,"Chestnut-backed Chickadee","Common Nighthawk",2,38,24,581,645
+9,19,"Varied Thrush","Common Nighthawk",0,61,26,558,645
+10,19,"Hermit Warbler","Common Nighthawk",4,49,22,570,645
+11,19,"Swainson's Thrush","Common Nighthawk",9,94,17,525,645
+12,19,"Hammond's Flycatcher","Common Nighthawk",0,28,26,591,645
+13,19,"Western Tanager","Common Nighthawk",2,31,24,588,645
+14,19,"Black-headed Grosbeak","Common Nighthawk",1,8,25,611,645
+15,19,"Golden Crowned Kinglet","Common Nighthawk",0,37,26,582,645
+16,19,"Warbling Vireo","Common Nighthawk",0,17,26,602,645
+17,19,"MacGillivray's Warbler","Common Nighthawk",0,6,26,613,645
+18,19,"Stellar's Jay","Common Nighthawk",0,10,26,609,645

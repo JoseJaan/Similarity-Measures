@@ -1,5 +1,6 @@
 #!/bin/sh
-# Executa o pipeline completo: selecao, medidas, analise e experimento controlado.
+# Executa o pipeline completo: selecao, contingencia, analise, experimento controlado
+# e verificacao das medidas.
 #
 # Uso: ./run.sh
 #
@@ -21,6 +22,7 @@ if [ ! -d "$DATA" ]; then
 fi
 
 Rscript experiments/01-select-datasets.R
-Rscript experiments/02-compute-similarities.R --dataset selected
+Rscript experiments/02-contingency.R
 Rscript experiments/03-analyze.R
-Rscript experiments/04-controlled-experiment.R
+Rscript experiments/04-controlled.R
+Rscript experiments/05-check-measures.R
