@@ -1,0 +1,4 @@
+"group","size","mean_internal_rho","measures"
+2,3,1,"Hamann, Rogers-Tanimoto, Sokal-Michener"
+1,2,1,"Dice (Sorensen), Jaccard"
+3,2,0.993473487893599,"Kulczynski II, Simpson (overlap)"

@@ -1,0 +1,11 @@
+"dataset","domain","labels","cluster"
+"Water-quality","chemistry",14,9
+"HumanGO","biology",14,7
+"birds","audio",19,2
+"ohsumed","biology",23,10
+"enron","text",53,6
+"corel16k005","image",160,4
+"Cal500","music",174,3
+"spo","biology",178,1
+"Eurlex-dc","text",412,8
+"delicious","text",983,5

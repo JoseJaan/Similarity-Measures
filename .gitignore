@@ -1,0 +1,6 @@
+data/datasets/
+results/*/*/similarities.csv
+.Rhistory
+.RData
+.Rproj.user/
+results/curated/*
