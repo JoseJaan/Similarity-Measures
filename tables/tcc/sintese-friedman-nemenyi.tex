@@ -1,0 +1,20 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Rank médio de cada medida por critério, entre os conjuntos de dados (1 é a melhor), com o teste de Friedman e a diferença crítica de Nemenyi a 5\% (DEMŠAR, 2006). Duas medidas só diferem significativamente quando seus ranks médios se afastam mais do que a diferença crítica.}
+	\label{tab:sintese_friedman_nemenyi}
+	\scriptsize
+	\begin{tabular}{p{3cm} r r r r r r r r r r r}
+		\hline
+		\linhadir{\bf Critério} & \linhadir{\bf Conjuntos} & \linhadir{\bf Qui-quadrado} & \linhadir{\bf p} & \linhadir{\bf Diferença crítica} & \linhadir{\bf Jaccard} & \linhadir{\bf Ochiai (cosseno)} & \linhadir{\bf Russel-Rao} & \linhadir{\bf Sokal-Michener} & \linhadir{\bf Phi (Pearson-Heron I)} & \linhadir{\bf Yule Q} & \bf NMI (informação mútua) \\
+		\hline
+		Valores distintos (fração dos pares) & 6 & 33,16 & 0,00 & 3,68 & 5,33 & 4,17 & 7,00 & 5,17 & 1,83 & 3,33 & 1,17 \\
+		Dispersão (IIQ sobre o comprimento da escala) & 6 & 24,77 & 0,00 & 3,68 & 4,92 & 3,42 & 6,58 & 2,00 & 4,00 & 1,75 & 5,33 \\
+		Robustez à esparsidade (Spearman após inflação de d) & 6 & 34,42 & 0,00 & 3,68 & 2,58 & 2,58 & 2,58 & 2,58 & 6,17 & 4,67 & 6,83 \\
+		Viés de frequência (|Spearman| sob independência) & 6 & 35,62 & 0,00 & 3,68 & 7,00 & 5,17 & 5,83 & 4,00 & 2,00 & 2,00 & 2,00 \\
+		Estabilidade amostral, todos os pares & 6 & 21,93 & 0,00 & 3,68 & 4,50 & 3,83 & 3,00 & 1,00 & 4,00 & 5,67 & 6,00 \\
+		Estabilidade amostral, rótulos raros & 6 & 22,79 & 0,00 & 3,68 & 5,67 & 3,67 & 3,33 & 1,00 & 3,50 & 4,67 & 6,17 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

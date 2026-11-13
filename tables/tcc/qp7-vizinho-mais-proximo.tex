@@ -1,0 +1,35 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Concordância entre as medidas quanto ao vizinho mais próximo de cada rótulo, isto é, o rótulo de maior similaridade com ele. Sobreposição é a média, sobre os rótulos, da sobreposição de Jaccard entre os vizinhos segundo as duas medidas (empates entram todos); mediana, mínimo e máximo entre os 6 conjuntos. A última coluna é a fração mediana de rótulos com exatamente os mesmos vizinhos.}
+	\label{tab:qp7_vizinho_mais_proximo}
+	\footnotesize
+	\begin{tabular}{l r r r r}
+		\hline
+		\linhadir{\bf Par de medidas} & \linhadir{\bf Sobreposição mediana} & \linhadir{\bf Mínimo} & \linhadir{\bf Máximo} & \bf Mesmo vizinho \\
+		\hline
+		Ochiai (cosseno) x Phi (Pearson-Heron I) & 0,864 & 0,786 & 0,931 & 0,864 \\
+		Phi (Pearson-Heron I) x NMI (informação mútua) & 0,843 & 0,143 & 0,969 & 0,843 \\
+		Jaccard x Phi (Pearson-Heron I) & 0,811 & 0,643 & 0,856 & 0,808 \\
+		Jaccard x Ochiai (cosseno) & 0,807 & 0,774 & 0,886 & 0,804 \\
+		Ochiai (cosseno) x NMI (informação mútua) & 0,757 & 0,143 & 0,906 & 0,757 \\
+		Jaccard x NMI (informação mútua) & 0,723 & 0,143 & 0,863 & 0,720 \\
+		Jaccard x Yule Q & 0,637 & 0,428 & 0,717 & 0,637 \\
+		Phi (Pearson-Heron I) x Yule Q & 0,603 & 0,474 & 0,731 & 0,594 \\
+		Ochiai (cosseno) x Yule Q & 0,598 & 0,421 & 0,766 & 0,595 \\
+		Yule Q x NMI (informação mútua) & 0,592 & 0,143 & 0,756 & 0,589 \\
+		Ochiai (cosseno) x Russel-Rao & 0,539 & 0,172 & 0,624 & 0,490 \\
+		Russel-Rao x Phi (Pearson-Heron I) & 0,404 & 0,103 & 0,550 & 0,397 \\
+		Jaccard x Russel-Rao & 0,403 & 0,133 & 0,621 & 0,398 \\
+		Russel-Rao x Yule Q & 0,323 & 0,158 & 0,489 & 0,307 \\
+		Russel-Rao x NMI (informação mútua) & 0,302 & 0,097 & 0,511 & 0,283 \\
+		Sokal-Michener x Yule Q & 0,299 & 0,179 & 0,412 & 0,274 \\
+		Sokal-Michener x Phi (Pearson-Heron I) & 0,230 & 0,105 & 0,490 & 0,216 \\
+		Sokal-Michener x NMI (informação mútua) & 0,177 & 0,000 & 0,479 & 0,152 \\
+		Ochiai (cosseno) x Sokal-Michener & 0,177 & 0,105 & 0,442 & 0,172 \\
+		Jaccard x Sokal-Michener & 0,108 & 0,071 & 0,456 & 0,104 \\
+		Russel-Rao x Sokal-Michener & 0,041 & 0,000 & 0,141 & 0,036 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

@@ -1,0 +1,5 @@
+"measure","base","formula","deviation","spearman","top","pearson"
+"Dice (Sorensen)","Jaccard","2J / (1 + J)",1.11022302462516e-16,1,1,0.979333590012084
+"Hamann","Sokal-Michener","2 SM - 1",1.11022302462516e-16,1,1,1
+"Rogers-Tanimoto","Sokal-Michener","SM / (2 - SM)",2.22044604925031e-16,1,1,0.988630714486996
+"Sokal-Sneath I","Jaccard","J / (2 - J)",1.11022302462516e-16,1,1,0.979143194847801

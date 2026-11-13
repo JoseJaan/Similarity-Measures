@@ -1,0 +1,21 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Síntese da QP4, com o Spearman mediano entre os conjuntos. Subamostragem, inflação de instâncias vazias e remoção das instâncias com um único rótulo comparam a ordem dos pares antes e depois da intervenção; faixa atingível é a correlação da largura da faixa com o desbalanceamento do par; parte marginal é a correlação com o valor sob independência.}
+	\label{tab:qp4_sintese}
+	\footnotesize
+	\begin{tabular}{l r r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Subamostragem} & \linhadir{\bf Inflação de vazias} & \linhadir{\bf Remoção de isoladas} & \linhadir{\bf Faixa atingível} & \bf Parte marginal \\
+		\hline
+		Jaccard & 0,726 & 1,000 & 1,000 & -1,000 & 0,526 \\
+		NMI (informação mútua) & 0,699 & 0,359 & 0,846 & -0,991 & - \\
+		Ochiai (cosseno) & 0,721 & 1,000 & 1,000 & -1,000 & 0,526 \\
+		Phi (Pearson-Heron I) & 0,715 & 0,724 & 0,967 & -0,990 & - \\
+		Russel-Rao & 0,768 & 1,000 & 1,000 & -0,465 & 0,688 \\
+		Sokal-Michener & 0,989 & 1,000 & 0,966 & -0,465 & 0,998 \\
+		Yule Q & 0,608 & 0,999 & 0,999 & - & - \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

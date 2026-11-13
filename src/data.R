@@ -17,7 +17,9 @@ STRUCTURAL_COLUMNS <- c(
   "p_i", "p_j", "p_min", "p_max", "imbalance", "support", "local_sparsity",
   "disagreement", "covariance", "lift",
   ## colunas de controle das grades sintéticas de src/synthetic.R
-  "scenario", "q", "s", "split", "added"
+  "scenario", "q", "s", "split", "added", "a_relative", "marginals",
+  ## coluna de controle da inflação de ausência conjunta, em pad_contingency()
+  "padding"
 )
 
 CONTINGENCY_COLUMNS <- c("i", "j", "label_i", "label_j", "a", "b", "c", "d", "n")
@@ -128,6 +130,15 @@ contingency <- function(dataset, rebuild = FALSE) {
   pairs
 }
 
+## Matriz de rótulos do conjunto, lida do CSV completo, para as análises que precisam
+## recalcular a contingência depois de mexer nas instâncias.
+label_matrix <- function(dataset) {
+  catalog <- read_catalog(CATALOG_FILE)
+  M <- load_label_space(dataset_folder(DATA_DIR, dataset), catalog_row(catalog, dataset))$M
+  storage.mode(M) <- "double"
+  M
+}
+
 read_with_columns <- function(path, expected = NULL) {
   if (!file.exists(path)) stop("Arquivo nao encontrado: ", path)
   d <- utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
@@ -198,6 +209,31 @@ pair_features <- function(ct) {
              disagreement = (ct$b + ct$c) / ct$n,
              covariance = (ct$a * ct$d - ct$b * ct$c) / ct$n^2,
              lift = (ct$a * ct$n) / ((ct$a + ct$b) * (ct$a + ct$c)))
+}
+
+## Acrescenta instâncias em que nenhum dos dois rótulos aparece. É a inflação de
+## ausência conjunta sobre dados reais: a, b e c ficam intocados, e só d e n crescem.
+##
+## Equivale exatamente a empilhar `added` linhas nulas na matriz de rótulos e recalcular
+## a contingência, o que é conferido em experiments/05-check-measures.R. Serve para
+## separar duas coisas que nos dados reais andam sempre juntas: o quanto uma medida
+## responde à relação entre os rótulos e o quanto responde ao tamanho do conjunto.
+##
+## Com um vetor em `added`, devolve as versões empilhadas, com as colunas `added` e
+## `padding` (added / n original) identificando cada uma.
+pad_contingency <- function(ct, added = 0) {
+  ## As características do par são função de (a, b, c, d, n) e mudam com a inflação, então
+  ## as que já estiverem na tabela são descartadas para `similarities()` recalculá-las.
+  ct <- ct[, setdiff(names(ct), names(pair_features(ct))), drop = FALSE]
+  do.call(rbind, lapply(added, function(m) {
+    if (m < 0) stop("added precisa ser maior ou igual a zero")
+    padded <- ct
+    padded$d <- ct$d + m
+    padded$n <- ct$n + m
+    padded$added <- m
+    padded$padding <- m / ct$n
+    padded
+  }))
 }
 
 ## ---------------------------------------------------------------------------------

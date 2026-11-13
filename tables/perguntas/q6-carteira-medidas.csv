@@ -1,0 +1,9 @@
+"measure","family","formula","dominant","uses_d","drift","spearman","bias","near_max"
+"Yule Q","Correlação","(ad - bc) / (ad + bc)","d (ausência conjunta)","sim",0.979596322167032,0.99675247144026,-0.0158300665900595,0.00601347232275759
+"NMI (informação mútua)","Informação","I(i;j) / sqrt(H(i)H(j))","d (ausência conjunta)","sim",0.00233970891506664,0.043269001415983,-0.0340425309988991,0.00289019156943685
+"Phi (Pearson-Heron I)","Correlação","(ad - bc) / sqrt((a + b)(a + c)(b + d)(c + d))","d (ausência conjunta)","sim",0.0404305519996589,0.41561407421451,-0.0453492109657626,0.00233912928744758
+"Sokal-Michener","Casamento","(a + d) / n","d (ausência conjunta)","sim",0.100453175233667,1,-0.664716532492233,0.0524475524475524
+"Kulczynski II","Coocorrência","(a/2)(2a + b + c) / ((a + b)(a + c))","a (coocorrência)","não",0,1,0.677417104821467,0.00233912928744758
+"Ochiai (cosseno)","Coocorrência","a / sqrt((a + b)(a + c))","a (coocorrência)","não",0,1,0.863111904653633,0.00252734686696951
+"Russel-Rao","Inclusiva","a / n","a (coocorrência)","sim",-0.00144072847847973,1,0.86315015841423,0.0041407867494824
+"Jaccard","Coocorrência","a / (a + b + c)","a (coocorrência)","não",0,1,0.967191236108846,0.00233912928744758

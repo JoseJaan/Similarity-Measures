@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Colapso e poder discriminativo das medidas na escada de densidade. A fração junto ao máximo conta os pares que a medida coloca a menos de 0,01 do seu maior valor no conjunto; o pior caso é o conjunto mais esparso. Mediana de 8 conjuntos de dados.}
+	\label{tab:q4_colapso}
+	\footnotesize
+	\begin{tabular}{l l r r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Família} & \linhadir{\bf Junto ao máximo} & \linhadir{\bf Pior caso} & \linhadir{\bf Amplitude} & \linhadir{\bf Entropia} & \bf Valores distintos \\
+		\hline
+		Jaccard & Coocorrência & 0,0023 & 0,0110 & 0,6084 & 0,2845 & 0,4420 \\
+		Kulczynski II & Coocorrência & 0,0023 & 0,0117 & 0,7826 & 0,5265 & 0,5573 \\
+		Phi (Pearson-Heron I) & Correlação & 0,0023 & 0,0110 & 0,9842 & 0,5102 & 0,8500 \\
+		Ochiai (cosseno) & Coocorrência & 0,0025 & 0,0110 & 0,7690 & 0,4233 & 0,5072 \\
+		NMI (informação mútua) & Informação & 0,0029 & 0,0110 & 0,4443 & 0,1646 & 0,8504 \\
+		Russel-Rao & Inclusiva & 0,0041 & 1,0000 & 0,0510 & 0,2022 & 0,0846 \\
+		Yule Q & Correlação & 0,0060 & 0,0130 & 2,0000 & 0,7099 & 0,5755 \\
+		Sokal-Michener & Casamento & 0,0524 & 0,8371 & 0,3529 & 0,8770 & 0,4228 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

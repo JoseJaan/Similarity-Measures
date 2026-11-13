@@ -60,6 +60,9 @@ MEASURE_REGISTRY <- list(
   measure("dice", "Dice (Sorensen)", "Coocorrência", "2a / (2a + b + c)",
           function(a, b, c, d, n) (2 * a) / ((2 * a) + b + c)),
 
+  measure("sokal_sneath_1", "Sokal-Sneath I", "Coocorrência", "a / (a + 2(b + c))",
+          function(a, b, c, d, n) a / (a + (2 * (b + c)))),
+
   measure("ochiai", "Ochiai (cosseno)", "Coocorrência", "a / sqrt((a + b)(a + c))",
           function(a, b, c, d, n) a / sqrt((a + b) * (a + c))),
 

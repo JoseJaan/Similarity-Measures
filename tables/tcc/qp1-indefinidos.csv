@@ -1,0 +1,8 @@
+"measure","Eurlex-dc","corel16k005","birds","enron","HumanGO","Cal500"
+"Jaccard",1.18111166229655e-05,0,0,0,0,0
+"Ochiai (cosseno)",0.0096969267474547,0,0,0,0,0
+"Russel-Rao",0,0,0,0,0,0
+"Sokal-Michener",0,0,0,0,0,0
+"Phi (Pearson-Heron I)",0.0096969267474547,0,0,0,0,0
+"Yule Q",0.0096969267474547,0,0,0,0,0
+"NMI (informação mútua)",0.0096969267474547,0,0,0,0,0

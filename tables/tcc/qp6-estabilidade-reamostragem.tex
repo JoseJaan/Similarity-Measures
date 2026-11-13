@@ -1,0 +1,21 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Estabilidade de cada medida sob reamostragem das instâncias com reposição, 100 réplicas por conjunto. Spearman entre o valor original e o reamostrado nos mesmos pares, em todos os pares e por tercil de frequência do rótulo mais raro; topo é a sobreposição dos 20 pares mais similares. Mediana das réplicas e depois dos 6 conjuntos.}
+	\label{tab:qp6_estabilidade_reamostragem}
+	\footnotesize
+	\begin{tabular}{l r r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Todos os pares} & \linhadir{\bf Raros} & \linhadir{\bf Intermediários} & \linhadir{\bf Frequentes} & \bf Topo \\
+		\hline
+		Sokal-Michener & 0,995 & 0,984 & 0,988 & 0,994 & 0,484 \\
+		Russel-Rao & 0,933 & 0,860 & 0,914 & 0,957 & 0,818 \\
+		Phi (Pearson-Heron I) & 0,919 & 0,886 & 0,887 & 0,955 & 0,703 \\
+		Jaccard & 0,918 & 0,841 & 0,890 & 0,940 & 0,667 \\
+		Ochiai (cosseno) & 0,918 & 0,861 & 0,904 & 0,946 & 0,739 \\
+		Yule Q & 0,886 & 0,853 & 0,887 & 0,920 & 0,481 \\
+		NMI (informação mútua) & 0,806 & 0,803 & 0,765 & 0,882 & 0,639 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Resposta das medidas à inflação de ausência conjunta. Acrescentam-se instâncias vazias ao conjunto real até 9 vezes o seu tamanho, sem alterar nenhuma coocorrência. A deriva é a variação da mediana e o Spearman é a correlação com a ordenação original. Mediana de 4 conjuntos de dados.}
+	\label{tab:q4_robustez_esparsidade}
+	\footnotesize
+	\begin{tabular}{l l r r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Família} & \linhadir{\bf Mediana inicial} & \linhadir{\bf Mediana final} & \linhadir{\bf Deriva} & \linhadir{\bf Spearman} & \bf Spearman mínimo \\
+		\hline
+		Jaccard & Coocorrência & 0,0137 & 0,0137 & 0,0000 & 1,0000 & 1,0000 \\
+		Ochiai (cosseno) & Coocorrência & 0,0332 & 0,0332 & 0,0000 & 1,0000 & 1,0000 \\
+		Kulczynski II & Coocorrência & 0,0376 & 0,0376 & 0,0000 & 1,0000 & 1,0000 \\
+		Russel-Rao & Inclusiva & 0,0016 & 0,0002 & -0,0014 & 1,0000 & 1,0000 \\
+		NMI (informação mútua) & Informação & 0,0040 & 0,0047 & 0,0023 & 0,0433 & -0,3655 \\
+		Phi (Pearson-Heron I) & Correlação & -0,0145 & 0,0265 & 0,0404 & 0,4156 & 0,1870 \\
+		Sokal-Michener & Casamento & 0,8884 & 0,9888 & 0,1005 & 1,0000 & 1,0000 \\
+		Yule Q & Correlação & -0,2699 & 0,7351 & 0,9796 & 0,9968 & 0,9903 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Perfil de sensibilidade das medidas aos termos da tabela de contingência. Elasticidade: quanto o valor da medida varia, em termos relativos, quando a célula cresce em termos relativos. Não depende do tamanho da célula, e por isso compara as fórmulas entre si. As quatro colunas somam um. Mediana de 4 conjuntos de dados.}
+	\label{tab:q3_sensibilidade_componentes}
+	\footnotesize
+	\begin{tabular}{l l r r r r l}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Família} & \linhadir{\bf a} & \linhadir{\bf b} & \linhadir{\bf c} & \linhadir{\bf d} & \bf Componente dominante \\
+		\hline
+		Kulczynski II & Coocorrência & 0,5162 & 0,2365 & 0,2473 & 0,0000 & a (coocorrência) \\
+		Jaccard & Coocorrência & 0,5078 & 0,2622 & 0,2300 & 0,0000 & a (coocorrência) \\
+		Russel-Rao & Inclusiva & 0,5011 & 0,0305 & 0,0279 & 0,4404 & a (coocorrência) \\
+		Ochiai (cosseno) & Coocorrência & 0,4978 & 0,2513 & 0,2509 & 0,0000 & a (coocorrência) \\
+		Yule Q & Correlação & 0,2366 & 0,2550 & 0,2534 & 0,2551 & d (ausência conjunta) \\
+		Phi (Pearson-Heron I) & Correlação & 0,2359 & 0,2238 & 0,2232 & 0,3171 & d (ausência conjunta) \\
+		NMI (informação mútua) & Informação & 0,2324 & 0,2433 & 0,2422 & 0,2820 & d (ausência conjunta) \\
+		Sokal-Michener & Casamento & 0,0007 & 0,2331 & 0,2294 & 0,5368 & d (ausência conjunta) \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

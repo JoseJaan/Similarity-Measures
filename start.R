@@ -12,7 +12,7 @@
 ## figures/ e tables/ quando o resultado for para o texto.
 
 ROOT_DIR <- local({
-  for (k in seq_len(sys.nframe())) {
+  for (k in rev(seq_len(sys.nframe()))) {
     sourced <- get0("ofile", envir = sys.frame(k), inherits = FALSE)
     if (is.character(sourced) && length(sourced) == 1) {
       return(dirname(normalizePath(sourced)))

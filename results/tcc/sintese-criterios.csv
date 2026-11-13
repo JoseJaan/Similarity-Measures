@@ -1,0 +1,253 @@
+"criterion","dataset","measure","value"
+"Valores distintos (fração dos pares)","birds","jaccard",0.508771929824561
+"Valores distintos (fração dos pares)","Cal500","jaccard",0.256328483157265
+"Valores distintos (fração dos pares)","corel16k005","jaccard",0.182154088050314
+"Valores distintos (fração dos pares)","enron","jaccard",0.375181422351234
+"Valores distintos (fração dos pares)","Eurlex-dc","jaccard",0.0109490344298116
+"Valores distintos (fração dos pares)","HumanGO","jaccard",0.604395604395604
+"Valores distintos (fração dos pares)","birds","ochiai",0.549707602339181
+"Valores distintos (fração dos pares)","Cal500","ochiai",0.464620291010564
+"Valores distintos (fração dos pares)","corel16k005","ochiai",0.241588050314465
+"Valores distintos (fração dos pares)","enron","ochiai",0.455007256894049
+"Valores distintos (fração dos pares)","Eurlex-dc","ochiai",0.0166259168704156
+"Valores distintos (fração dos pares)","HumanGO","ochiai",0.604395604395604
+"Valores distintos (fração dos pares)","birds","russel_rao",0.111111111111111
+"Valores distintos (fração dos pares)","Cal500","russel_rao",0.0124244236263371
+"Valores distintos (fração dos pares)","corel16k005","russel_rao",0.0119496855345912
+"Valores distintos (fração dos pares)","enron","russel_rao",0.058055152394775
+"Valores distintos (fração dos pares)","Eurlex-dc","russel_rao",0.000602366947771242
+"Valores distintos (fração dos pares)","HumanGO","russel_rao",0.21978021978022
+"Valores distintos (fração dos pares)","birds","sokal_michener",0.526315789473684
+"Valores distintos (fração dos pares)","Cal500","sokal_michener",0.0278386818151618
+"Valores distintos (fração dos pares)","corel16k005","sokal_michener",0.132783018867925
+"Valores distintos (fração dos pares)","enron","sokal_michener",0.319303338171263
+"Valores distintos (fração dos pares)","Eurlex-dc","sokal_michener",0.01338199513382
+"Valores distintos (fração dos pares)","HumanGO","sokal_michener",0.868131868131868
+"Valores distintos (fração dos pares)","birds","phi",0.91812865497076
+"Valores distintos (fração dos pares)","Cal500","phi",0.683343299448542
+"Valores distintos (fração dos pares)","corel16k005","phi",0.693474842767296
+"Valores distintos (fração dos pares)","enron","phi",0.798984034833091
+"Valores distintos (fração dos pares)","Eurlex-dc","phi",0.124455841135428
+"Valores distintos (fração dos pares)","HumanGO","phi",0.901098901098901
+"Valores distintos (fração dos pares)","birds","yule_q",0.56140350877193
+"Valores distintos (fração dos pares)","Cal500","yule_q",0.589661816490599
+"Valores distintos (fração dos pares)","corel16k005","yule_q",0.247012578616352
+"Valores distintos (fração dos pares)","enron","yule_q",0.468795355587808
+"Valores distintos (fração dos pares)","Eurlex-dc","yule_q",0.0176516190589779
+"Valores distintos (fração dos pares)","HumanGO","yule_q",0.604395604395604
+"Valores distintos (fração dos pares)","birds","nmi",0.91812865497076
+"Valores distintos (fração dos pares)","Cal500","nmi",0.684539233273537
+"Valores distintos (fração dos pares)","corel16k005","nmi",0.693553459119497
+"Valores distintos (fração dos pares)","enron","nmi",0.799709724238026
+"Valores distintos (fração dos pares)","Eurlex-dc","nmi",0.124503548213966
+"Valores distintos (fração dos pares)","HumanGO","nmi",0.901098901098901
+"Dispersão (IIQ sobre o comprimento da escala)","birds","jaccard",0.0510869565217391
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","jaccard",0.0708148967551622
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","jaccard",0.00061714800674528
+"Dispersão (IIQ sobre o comprimento da escala)","enron","jaccard",0.0173538230884558
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","jaccard",0
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","jaccard",0.0109449120733441
+"Dispersão (IIQ sobre o comprimento da escala)","birds","ochiai",0.107643795046454
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","ochiai",0.170560573084488
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","ochiai",0.00211252986866053
+"Dispersão (IIQ sobre o comprimento da escala)","enron","ochiai",0.0507160485215008
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","ochiai",0
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","ochiai",0.027546942125014
+"Dispersão (IIQ sobre o comprimento da escala)","birds","russel_rao",0.0062015503875969
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","russel_rao",0.0219123505976096
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","russel_rao",7.22178089116776e-05
+"Dispersão (IIQ sobre o comprimento da escala)","enron","russel_rao",0.00176263219741481
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","russel_rao",0
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","russel_rao",0.00225370251126851
+"Dispersão (IIQ sobre o comprimento da escala)","birds","sokal_michener",0.0651162790697675
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","sokal_michener",0.245019920318725
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","sokal_michener",0.0249873618834404
+"Dispersão (IIQ sobre o comprimento da escala)","enron","sokal_michener",0.106051703877791
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","sokal_michener",0.00594376679760178
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","sokal_michener",0.210882163554411
+"Dispersão (IIQ sobre o comprimento da escala)","birds","phi",0.041747644652004
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","phi",0.0499883471299677
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","phi",0.00372550793304157
+"Dispersão (IIQ sobre o comprimento da escala)","enron","phi",0.0140019292522786
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","phi",0.000835148409202538
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","phi",0.022930853014088
+"Dispersão (IIQ sobre o comprimento da escala)","birds","yule_q",0.700530276173894
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","yule_q",0.647531351027219
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","yule_q",0.0482676495676302
+"Dispersão (IIQ sobre o comprimento da escala)","enron","yule_q",0.558320033012776
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","yule_q",0
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","yule_q",0.251595646043076
+"Dispersão (IIQ sobre o comprimento da escala)","birds","nmi",0.00901029466654378
+"Dispersão (IIQ sobre o comprimento da escala)","Cal500","nmi",0.0149744532589013
+"Dispersão (IIQ sobre o comprimento da escala)","corel16k005","nmi",0.00162887961143672
+"Dispersão (IIQ sobre o comprimento da escala)","enron","nmi",0.00522021878793747
+"Dispersão (IIQ sobre o comprimento da escala)","Eurlex-dc","nmi",0.000262807494861543
+"Dispersão (IIQ sobre o comprimento da escala)","HumanGO","nmi",0.0127957040950133
+"Robustez à esparsidade (Spearman após inflação de d)","birds","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","enron","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","jaccard",1
+"Robustez à esparsidade (Spearman após inflação de d)","birds","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","enron","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","ochiai",1
+"Robustez à esparsidade (Spearman após inflação de d)","birds","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","enron","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","russel_rao",1
+"Robustez à esparsidade (Spearman após inflação de d)","birds","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","enron","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","sokal_michener",1
+"Robustez à esparsidade (Spearman após inflação de d)","birds","phi",0.946172197128608
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","phi",0.672426087584273
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","phi",0.764412230522514
+"Robustez à esparsidade (Spearman após inflação de d)","enron","phi",0.684352577045895
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","phi",0.991085363185372
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","phi",0.37980903234027
+"Robustez à esparsidade (Spearman após inflação de d)","birds","yule_q",0.999415935489812
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","yule_q",0.973910488835787
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","yule_q",0.999967024705279
+"Robustez à esparsidade (Spearman após inflação de d)","enron","yule_q",0.996724054759194
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","yule_q",0.999999997084189
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","yule_q",0.99849710397001
+"Robustez à esparsidade (Spearman após inflação de d)","birds","nmi",0.360030432340842
+"Robustez à esparsidade (Spearman após inflação de d)","Cal500","nmi",0.0928780453895742
+"Robustez à esparsidade (Spearman após inflação de d)","corel16k005","nmi",0.441951016663929
+"Robustez à esparsidade (Spearman após inflação de d)","enron","nmi",0.358470976807928
+"Robustez à esparsidade (Spearman após inflação de d)","Eurlex-dc","nmi",0.991651495509499
+"Robustez à esparsidade (Spearman após inflação de d)","HumanGO","nmi",-0.129528314658639
+"Viés de frequência (|Spearman| sob independência)","birds","jaccard",0.966900597705637
+"Viés de frequência (|Spearman| sob independência)","Cal500","jaccard",0.978901142364372
+"Viés de frequência (|Spearman| sob independência)","corel16k005","jaccard",0.932405188611946
+"Viés de frequência (|Spearman| sob independência)","enron","jaccard",0.979124907445491
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","jaccard",0.987105695053906
+"Viés de frequência (|Spearman| sob independência)","HumanGO","jaccard",0.952645129873827
+"Viés de frequência (|Spearman| sob independência)","birds","ochiai",0.874511495663659
+"Viés de frequência (|Spearman| sob independência)","Cal500","ochiai",0.859879382763675
+"Viés de frequência (|Spearman| sob independência)","corel16k005","ochiai",0.741930071412192
+"Viés de frequência (|Spearman| sob independência)","enron","ochiai",0.820377440020025
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","ochiai",0.864649918171259
+"Viés de frequência (|Spearman| sob independência)","HumanGO","ochiai",0.837735080273395
+"Viés de frequência (|Spearman| sob independência)","birds","russel_rao",0.874588003184853
+"Viés de frequência (|Spearman| sob independência)","Cal500","russel_rao",0.859869246185592
+"Viés de frequência (|Spearman| sob independência)","corel16k005","russel_rao",0.741932017446783
+"Viés de frequência (|Spearman| sob independência)","enron","russel_rao",0.820400571222909
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","russel_rao",0.868549577389209
+"Viés de frequência (|Spearman| sob independência)","HumanGO","russel_rao",0.837758433773299
+"Viés de frequência (|Spearman| sob independência)","birds","sokal_michener",0.676932390315366
+"Viés de frequência (|Spearman| sob independência)","Cal500","sokal_michener",0.563675467692291
+"Viés de frequência (|Spearman| sob independência)","corel16k005","sokal_michener",0.588574092989386
+"Viés de frequência (|Spearman| sob independência)","enron","sokal_michener",0.55639760914524
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","sokal_michener",0.583585512684889
+"Viés de frequência (|Spearman| sob independência)","HumanGO","sokal_michener",0.608568067897063
+"Viés de frequência (|Spearman| sob independência)","birds","phi",0
+"Viés de frequência (|Spearman| sob independência)","Cal500","phi",0
+"Viés de frequência (|Spearman| sob independência)","corel16k005","phi",0
+"Viés de frequência (|Spearman| sob independência)","enron","phi",0
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","phi",0
+"Viés de frequência (|Spearman| sob independência)","HumanGO","phi",0
+"Viés de frequência (|Spearman| sob independência)","birds","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","Cal500","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","corel16k005","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","enron","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","HumanGO","yule_q",0
+"Viés de frequência (|Spearman| sob independência)","birds","nmi",0
+"Viés de frequência (|Spearman| sob independência)","Cal500","nmi",0
+"Viés de frequência (|Spearman| sob independência)","corel16k005","nmi",0
+"Viés de frequência (|Spearman| sob independência)","enron","nmi",0
+"Viés de frequência (|Spearman| sob independência)","Eurlex-dc","nmi",0
+"Viés de frequência (|Spearman| sob independência)","HumanGO","nmi",0
+"Estabilidade amostral, todos os pares","birds","jaccard",0.913669744773744
+"Estabilidade amostral, todos os pares","Cal500","jaccard",0.933740194504607
+"Estabilidade amostral, todos os pares","corel16k005","jaccard",0.922979590179012
+"Estabilidade amostral, todos os pares","enron","jaccard",0.897673440490656
+"Estabilidade amostral, todos os pares","Eurlex-dc","jaccard",0.88845595453272
+"Estabilidade amostral, todos os pares","HumanGO","jaccard",0.926271117961949
+"Estabilidade amostral, todos os pares","birds","ochiai",0.913229257246743
+"Estabilidade amostral, todos os pares","Cal500","ochiai",0.935753601920597
+"Estabilidade amostral, todos os pares","corel16k005","ochiai",0.926291211680124
+"Estabilidade amostral, todos os pares","enron","ochiai",0.907808837907855
+"Estabilidade amostral, todos os pares","Eurlex-dc","ochiai",0.892892531729481
+"Estabilidade amostral, todos os pares","HumanGO","ochiai",0.922673857055449
+"Estabilidade amostral, todos os pares","birds","russel_rao",0.93313234339185
+"Estabilidade amostral, todos os pares","Cal500","russel_rao",0.959484407877535
+"Estabilidade amostral, todos os pares","corel16k005","russel_rao",0.932106496738973
+"Estabilidade amostral, todos os pares","enron","russel_rao",0.929635046317207
+"Estabilidade amostral, todos os pares","Eurlex-dc","russel_rao",0.889268861597872
+"Estabilidade amostral, todos os pares","HumanGO","russel_rao",0.942799226515012
+"Estabilidade amostral, todos os pares","birds","sokal_michener",0.976460712134594
+"Estabilidade amostral, todos os pares","Cal500","sokal_michener",0.993735754742543
+"Estabilidade amostral, todos os pares","corel16k005","sokal_michener",0.996145318335892
+"Estabilidade amostral, todos os pares","enron","sokal_michener",0.995531616967324
+"Estabilidade amostral, todos os pares","Eurlex-dc","sokal_michener",0.992229653348949
+"Estabilidade amostral, todos os pares","HumanGO","sokal_michener",0.997029540398799
+"Estabilidade amostral, todos os pares","birds","phi",0.871880388391772
+"Estabilidade amostral, todos os pares","Cal500","phi",0.891201259224302
+"Estabilidade amostral, todos os pares","corel16k005","phi",0.946913739680757
+"Estabilidade amostral, todos os pares","enron","phi",0.856874815420956
+"Estabilidade amostral, todos os pares","Eurlex-dc","phi",0.967275592347598
+"Estabilidade amostral, todos os pares","HumanGO","phi",0.958546355378096
+"Estabilidade amostral, todos os pares","birds","yule_q",0.888936709892736
+"Estabilidade amostral, todos os pares","Cal500","yule_q",0.873544440413316
+"Estabilidade amostral, todos os pares","corel16k005","yule_q",0.915182846682131
+"Estabilidade amostral, todos os pares","enron","yule_q",0.870439134058659
+"Estabilidade amostral, todos os pares","Eurlex-dc","yule_q",0.892295979527255
+"Estabilidade amostral, todos os pares","HumanGO","yule_q",0.883690895199979
+"Estabilidade amostral, todos os pares","birds","nmi",0.658558375346848
+"Estabilidade amostral, todos os pares","Cal500","nmi",0.720285649254002
+"Estabilidade amostral, todos os pares","corel16k005","nmi",0.879173148990465
+"Estabilidade amostral, todos os pares","enron","nmi",0.733212627667679
+"Estabilidade amostral, todos os pares","Eurlex-dc","nmi",0.970787680145097
+"Estabilidade amostral, todos os pares","HumanGO","nmi",0.916763225224823
+"Estabilidade amostral, rótulos raros","birds","jaccard",0.849213324043628
+"Estabilidade amostral, rótulos raros","Cal500","jaccard",0.832283054241595
+"Estabilidade amostral, rótulos raros","corel16k005","jaccard",0.896870798655929
+"Estabilidade amostral, rótulos raros","enron","jaccard",0.835607045771643
+"Estabilidade amostral, rótulos raros","Eurlex-dc","jaccard",0.838261226948407
+"Estabilidade amostral, rótulos raros","HumanGO","jaccard",0.842925091237812
+"Estabilidade amostral, rótulos raros","birds","ochiai",0.855574555399409
+"Estabilidade amostral, rótulos raros","Cal500","ochiai",0.859535392815734
+"Estabilidade amostral, rótulos raros","corel16k005","ochiai",0.901614433097415
+"Estabilidade amostral, rótulos raros","enron","ochiai",0.861662916062176
+"Estabilidade amostral, rótulos raros","Eurlex-dc","ochiai",0.879519445442096
+"Estabilidade amostral, rótulos raros","HumanGO","ochiai",0.84741716640973
+"Estabilidade amostral, rótulos raros","birds","russel_rao",0.858489493373807
+"Estabilidade amostral, rótulos raros","Cal500","russel_rao",0.879728608750434
+"Estabilidade amostral, rótulos raros","corel16k005","russel_rao",0.905685084235496
+"Estabilidade amostral, rótulos raros","enron","russel_rao",0.861245562989219
+"Estabilidade amostral, rótulos raros","Eurlex-dc","russel_rao",0.838466074707881
+"Estabilidade amostral, rótulos raros","HumanGO","russel_rao",0.849679507981572
+"Estabilidade amostral, rótulos raros","birds","sokal_michener",0.964159278242393
+"Estabilidade amostral, rótulos raros","Cal500","sokal_michener",0.988062616227979
+"Estabilidade amostral, rótulos raros","corel16k005","sokal_michener",0.987919076952474
+"Estabilidade amostral, rótulos raros","enron","sokal_michener",0.984482993526006
+"Estabilidade amostral, rótulos raros","Eurlex-dc","sokal_michener",0.982830378171978
+"Estabilidade amostral, rótulos raros","HumanGO","sokal_michener",0.981642239529076
+"Estabilidade amostral, rótulos raros","birds","phi",0.861230012484264
+"Estabilidade amostral, rótulos raros","Cal500","phi",0.802786571013576
+"Estabilidade amostral, rótulos raros","corel16k005","phi",0.921764864846178
+"Estabilidade amostral, rótulos raros","enron","phi",0.833947728585766
+"Estabilidade amostral, rótulos raros","Eurlex-dc","phi",0.916850383450219
+"Estabilidade amostral, rótulos raros","HumanGO","phi",0.911022526200479
+"Estabilidade amostral, rótulos raros","birds","yule_q",0.849518483523204
+"Estabilidade amostral, rótulos raros","Cal500","yule_q",0.840311903598636
+"Estabilidade amostral, rótulos raros","corel16k005","yule_q",0.895957290052985
+"Estabilidade amostral, rótulos raros","enron","yule_q",0.857093181078374
+"Estabilidade amostral, rótulos raros","Eurlex-dc","yule_q",0.879538432058172
+"Estabilidade amostral, rótulos raros","HumanGO","yule_q",0.844721725941388
+"Estabilidade amostral, rótulos raros","birds","nmi",0.682501152483442
+"Estabilidade amostral, rótulos raros","Cal500","nmi",0.578187890300592
+"Estabilidade amostral, rótulos raros","corel16k005","nmi",0.852812799455745
+"Estabilidade amostral, rótulos raros","enron","nmi",0.792026484961652
+"Estabilidade amostral, rótulos raros","Eurlex-dc","nmi",0.921781657178159
+"Estabilidade amostral, rótulos raros","HumanGO","nmi",0.814045711340712

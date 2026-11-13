@@ -1,0 +1,18 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Medidas excluídas por serem função monótona de outra do conjunto. Desvio é a maior diferença absoluta entre a medida e a expressão em função da base, sobre todos os pares dos 6 conjuntos; Spearman, topo e Pearson são os menores valores entre os conjuntos.}
+	\label{tab:qp2_identidades}
+	\footnotesize
+	\begin{tabular}{l l l r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Base} & \linhadir{\bf Expressão} & \linhadir{\bf Desvio máximo} & \linhadir{\bf Spearman mínimo} & \linhadir{\bf Topo mínimo} & \bf Pearson mínimo \\
+		\hline
+		Dice (Sorensen) & Jaccard & 2J / (1 + J) & 0 & 1 & 1 & 0,9793 \\
+		Hamann & Sokal-Michener & 2 SM - 1 & 0 & 1 & 1 & 1,0000 \\
+		Rogers-Tanimoto & Sokal-Michener & SM / (2 - SM) & 0 & 1 & 1 & 0,9886 \\
+		Sokal-Sneath I & Jaccard & J / (2 - J) & 0 & 1 & 1 & 0,9791 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

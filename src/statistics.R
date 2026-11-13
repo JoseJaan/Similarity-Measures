@@ -176,3 +176,68 @@ pair_ranking <- function(pairs, measures, reference, k = TOP_SIZE, largest = TRU
   }
   out
 }
+
+## W de Kendall para m avaliadores que ordenam os mesmos n objetos, com correção de
+## empates (KENDALL; BABINGTON SMITH, 1939). As colunas de M são os avaliadores e as
+## linhas, os objetos. Só entram as linhas completas, e o número usado sai junto.
+kendall_w <- function(M) {
+  M <- M[stats::complete.cases(M), , drop = FALSE]
+  n <- nrow(M)
+  m <- ncol(M)
+  if (n < 3 || m < 2) return(c(w = NA_real_, chi2 = NA_real_, p = NA_real_, n = n))
+  R <- apply(M, 2, rank)
+  ties <- sum(apply(R, 2, function(r) {
+    t <- as.numeric(table(r))
+    sum(t^3 - t)
+  }))
+  S <- sum((rowSums(R) - m * (n + 1) / 2)^2)
+  w <- 12 * S / (m^2 * (n^3 - n) - m * ties)
+  chi2 <- m * (n - 1) * w
+  c(w = w, chi2 = chi2, p = stats::pchisq(chi2, n - 1, lower.tail = FALSE), n = n)
+}
+
+## Índice de Rand ajustado entre duas partições dos mesmos objetos (HUBERT; ARABIE,
+## 1985). Vale 1 para partições idênticas e fica em torno de 0 quando a concordância é a
+## esperada ao acaso.
+adjusted_rand_index <- function(x, y) {
+  pairs_in <- function(v) sum(v * (v - 1) / 2)
+  tab <- table(x, y)
+  index <- pairs_in(tab)
+  rows <- pairs_in(rowSums(tab))
+  columns <- pairs_in(colSums(tab))
+  expected <- rows * columns / pairs_in(length(x))
+  maximum <- (rows + columns) / 2
+  if (maximum == expected) {
+    return(if (identical(as.vector(x), as.vector(y))) 1 else NA_real_)
+  }
+  (index - expected) / (maximum - expected)
+}
+
+## Teste de Friedman com a diferença crítica de Nemenyi, como proposto por DEMŠAR (2006)
+## para comparar vários métodos sobre vários conjuntos de dados. Linhas de M são
+## conjuntos, colunas são medidas. O rank 1 vai para a melhor medida em cada conjunto.
+friedman_nemenyi <- function(M, larger_is_better = TRUE, alpha = 0.05) {
+  M <- M[stats::complete.cases(M), , drop = FALSE]
+  N <- nrow(M)
+  k <- ncol(M)
+  if (N < 2 || k < 2) return(NULL)
+  ## Diferenças abaixo da tolerância de all.equal() são erro de ponto flutuante e
+  ## contam como empate.
+  M <- round(M, 8)
+  ranks <- t(apply(if (larger_is_better) -M else M, 1, rank))
+  test <- suppressWarnings(stats::friedman.test(M))
+  cd <- stats::qtukey(1 - alpha, k, Inf) / sqrt(2) * sqrt(k * (k + 1) / (6 * N))
+  list(mean_rank = colMeans(ranks), statistic = unname(test$statistic),
+       p_value = test$p.value, cd = cd, n_datasets = N)
+}
+
+## Wilcoxon pareado com os conjuntos de dados como observações. Com seis conjuntos o
+## menor p bilateral possível é 1/32, e por isso a contagem de sinais sai junto.
+paired_wilcoxon <- function(x, y) {
+  ok <- is.finite(x) & is.finite(y)
+  x <- x[ok]
+  y <- y[ok]
+  if (length(x) < 2) return(c(v = NA_real_, p = NA_real_, positive = NA_real_, n = 0))
+  test <- suppressWarnings(stats::wilcox.test(x, y, paired = TRUE, exact = TRUE))
+  c(v = unname(test$statistic), p = test$p.value, positive = sum(x > y), n = length(x))
+}

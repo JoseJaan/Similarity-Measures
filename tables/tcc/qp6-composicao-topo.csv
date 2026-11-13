@@ -1,0 +1,8 @@
+"measure","family","rare","middle","frequent","rare_all","rare_min","rare_max"
+"Russel-Rao","Inclusiva",0,0,1,0.373485600794439,0,0.1
+"Jaccard","Coocorrência",0.075,0.175,0.725,0.373485600794439,0,0.25
+"Ochiai (cosseno)","Coocorrência",0.125,0.25,0.65,0.373485600794439,0,0.25
+"Phi (Pearson-Heron I)","Correlação",0.225,0.2,0.575,0.373485600794439,0.05,0.7
+"NMI (informação mútua)","Informação",0.25,0.225,0.525,0.373485600794439,0.1,0.3
+"Yule Q","Correlação",0.525,0.3,0.2,0.373485600794439,0.3,0.85
+"Sokal-Michener","Casamento",0.875,0.125,0,0.373485600794439,0.75,1

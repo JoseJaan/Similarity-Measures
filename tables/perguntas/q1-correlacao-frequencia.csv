@@ -1,0 +1,25 @@
+"measure","feature","median","min","max","datasets","same_sign"
+"Russel-Rao","Coocorrência (a/n)",1,1,1,4,4
+"Sokal-Michener","Frequência do rótulo mais frequente",-0.954823081863456,-0.96955390857057,-0.940316951885341,4,4
+"Ochiai (cosseno)","Coocorrência (a/n)",0.941638649811273,0.893057437749268,0.97463905655368,4,4
+"Jaccard","Coocorrência (a/n)",0.935142812184634,0.917452638928177,0.976882700693127,4,4
+"Kulczynski II","Coocorrência (a/n)",0.913649325578066,0.77933814189601,0.96220134585417,4,4
+"Russel-Rao","Frequência do rótulo mais raro",0.693822453054268,0.554413536925493,0.850174430959956,4,4
+"Sokal-Michener","Frequência do rótulo mais raro",-0.652374651414124,-0.681217862658006,-0.6234680384074,4,4
+"Sokal-Michener","Coocorrência (a/n)",-0.642646223166739,-0.768259708946664,-0.569889143276885,4,4
+"Yule Q","Coocorrência (a/n)",0.639221276088535,0.252698185010717,0.888808817465332,4,4
+"Jaccard","Frequência do rótulo mais raro",0.603794556420309,0.447875605164629,0.748912815651944,4,4
+"Russel-Rao","Frequência do rótulo mais frequente",0.573220330588098,0.523389131754006,0.695573429784491,4,4
+"Ochiai (cosseno)","Frequência do rótulo mais raro",0.53297907025851,0.381870170706228,0.635182065648577,4,4
+"Kulczynski II","Frequência do rótulo mais frequente",0.486167922174695,0.407516257236266,0.57872959245073,4,4
+"Phi (Pearson-Heron I)","Frequência do rótulo mais raro",-0.457638142925398,-0.611125893845722,0.218503131964136,4,3
+"Phi (Pearson-Heron I)","Frequência do rótulo mais frequente",-0.450443824892446,-0.731190198428998,0.142695631032231,4,3
+"Ochiai (cosseno)","Frequência do rótulo mais frequente",0.426686088565554,0.362055224856459,0.507521015609683,4,4
+"Kulczynski II","Frequência do rótulo mais raro",0.41782442834087,0.284995116402849,0.494621050348832,4,4
+"NMI (informação mútua)","Frequência do rótulo mais raro",0.402017651778437,-0.00799839444745456,0.50904678178477,4,3
+"Jaccard","Frequência do rótulo mais frequente",0.370576945114958,0.299044963201672,0.456761374183819,4,4
+"NMI (informação mútua)","Frequência do rótulo mais frequente",0.315893673360834,0.17385012166372,0.555451435723929,4,4
+"NMI (informação mútua)","Coocorrência (a/n)",0.146523772222134,0.000300915557157878,0.558557951271363,4,4
+"Yule Q","Frequência do rótulo mais frequente",0.0848003794095417,-0.178560765785912,0.355563260060995,4,2
+"Yule Q","Frequência do rótulo mais raro",0.0699467893788333,-0.0424467000275124,0.385078127511517,4,2
+"Phi (Pearson-Heron I)","Coocorrência (a/n)",-0.0576585760349987,-0.268663690662099,0.811295831568434,4,2

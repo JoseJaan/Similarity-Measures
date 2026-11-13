@@ -164,3 +164,135 @@ selection_table <- function(result) {
              families_in_cluster = members,
              stringsAsFactors = FALSE)
 }
+
+## ---------------------------------------------------------------------------------
+## Seleção pareada: mesma estrutura, domínios diferentes
+## ---------------------------------------------------------------------------------
+##
+## `select_datasets()` resolve o problema de cobrir o espaço das propriedades. Aqui o
+## problema é o oposto e serve a outra pergunta: fixar a estrutura e variar só o domínio.
+##
+## Com número de rótulos, número de instâncias, cardinalidade e densidade aproximadamente
+## constantes entre os conjuntos, nenhuma diferença de comportamento entre eles pode ser
+## atribuída à estrutura dos dados, e a repetição do mesmo comportamento em domínios
+## diferentes passa a ser evidência de que o efeito é propriedade da fórmula. É o
+## pareamento que dá força às conclusões sobre o papel de cada termo da contingência.
+##
+## MeanIR e SCUMBLE ficam fora do pareamento de propósito: nos conjuntos disponíveis não
+## há como pareá-los junto com os demais, e o desbalanceamento entra nas análises como
+## covariável, não como constante.
+MATCH_PROPERTIES <- c("labels", "instances", "cardinality", "density")
+MATCH_LOG_PROPERTIES <- MATCH_PROPERTIES
+
+## A janela é estreita nas quatro propriedades ao mesmo tempo, e é isso que faz dela um
+## pareamento. Alargá-la para caber mais um conjunto derrota o propósito: com rótulos até
+## 60 entra enron, cuja cardinalidade é o dobro da dos demais, e o bloco deixa de ter
+## estrutura comum. Os conjuntos de fora da janela servem como contraste, não como
+## membros do bloco.
+MATCH_LABELS <- c(12, 30)
+MATCH_DENSITY <- c(0.03, 0.10)
+NUM_MATCHED <- 4
+
+matched_space <- function(m) {
+  X <- m[, MATCH_PROPERTIES, drop = FALSE]
+  for (column in MATCH_LOG_PROPERTIES) X[[column]] <- log10(X[[column]])
+  scale(as.matrix(X))
+}
+
+## Escolhe em rodadas, um conjunto por domínio a cada volta, sempre o mais próximo do
+## centro do bloco. Domínios com menos candidatos escolhem primeiro, porque são os que
+## têm menos chance de aparecer numa rodada seguinte. O resultado é determinístico e não
+## depende da ordem do catálogo.
+pick_by_domain <- function(distance, domains, k) {
+  order_ <- order(table(domains)[domains], distance)
+  chosen <- integer(0)
+  remaining <- order_
+  while (length(chosen) < k && length(remaining) > 0) {
+    round_ <- remaining[!duplicated(domains[remaining])]
+    take <- utils::head(round_, k - length(chosen))
+    chosen <- c(chosen, take)
+    remaining <- setdiff(remaining, take)
+  }
+  chosen
+}
+
+## `available` restringe aos conjuntos que de fato podem ser processados. O padrão são os
+## que têm dados em disco, para a seleção não prometer o que não se pode rodar.
+select_matched_datasets <- function(catalog_path, k = NUM_MATCHED,
+                                    labels = MATCH_LABELS, density = MATCH_DENSITY,
+                                    available = NULL) {
+  m <- fix_catalog(read_catalog(catalog_path))
+  m$domain[is.na(m$domain) | !nzchar(trimws(m$domain))] <- "Sem dominio"
+  m$domain <- tolower(m$domain)
+  m$family <- dataset_family(m$name)
+
+  inside <- m$labels >= labels[1] & m$labels <= labels[2] &
+    m$density >= density[1] & m$density <= density[2] &
+    stats::complete.cases(m[, MATCH_PROPERTIES, drop = FALSE])
+  if (!is.null(available)) inside <- inside & m$name %in% available
+  candidates <- m[inside, , drop = FALSE]
+  rownames(candidates) <- NULL
+  if (nrow(candidates) < k) {
+    stop("Apenas ", nrow(candidates), " conjunto(s) na faixa estrutural pedida, ",
+         "menos que os ", k, " do bloco.\nAlargue labels ou density.")
+  }
+
+  Z <- matched_space(candidates)
+  centre <- colMeans(Z)
+  distance <- sqrt(rowSums(sweep(Z, 2, centre)^2))
+
+  ## Um representante por família, o mais próximo do centro, antes de repartir por
+  ## domínio: dois conjuntos da mesma família seriam o mesmo espaço de rótulos duas vezes.
+  representatives <- vapply(split(seq_len(nrow(candidates)), candidates$family),
+                            function(index) index[which.min(distance[index])], integer(1))
+  representatives <- sort(unname(representatives))
+
+  if (length(representatives) < k) {
+    stop("A faixa estrutural pedida tem ", nrow(candidates), " conjunto(s), que se ",
+         "reduzem a ", length(representatives), " familia(s) distintas, menos que os ",
+         k, " do bloco.
+Familias: ",
+         paste(sort(unique(candidates$family)), collapse = ", "),
+         "
+Alargue labels ou density, ou peca um k menor.")
+  }
+
+  chosen <- representatives[pick_by_domain(distance[representatives],
+                                           candidates$domain[representatives], k)]
+
+  list(candidates = candidates,
+       representatives = representatives,
+       distance = distance,
+       chosen = chosen[order(candidates$labels[chosen])])
+}
+
+matched_table <- function(result) {
+  cand <- result$candidates
+  chosen <- result$chosen
+  described(
+    data.frame(dataset = cand$name[chosen],
+               domain = cand$domain[chosen],
+               labels = cand$labels[chosen],
+               instances = cand$instances[chosen],
+               pairs = cand$labels[chosen] * (cand$labels[chosen] - 1) / 2,
+               cardinality = cand$cardinality[chosen],
+               density = cand$density[chosen],
+               mean_ir = cand$mean_ir[chosen],
+               distance = result$distance[chosen],
+               stringsAsFactors = FALSE),
+    caption = paste0("Bloco pareado de conjuntos de dados. A seleção fixa a estrutura e ",
+                     "varia o domínio: entram apenas conjuntos com ", MATCH_LABELS[1],
+                     " a ", MATCH_LABELS[2], " rótulos e densidade entre ",
+                     formatC(MATCH_DENSITY[1], format = "f", digits = 2,
+                             decimal.mark = ","), " e ",
+                     formatC(MATCH_DENSITY[2], format = "f", digits = 2,
+                             decimal.mark = ","), ", um por família de conjuntos ",
+                     "equivalentes, escolhidos em rodadas por domínio e, dentro de cada ",
+                     "domínio, pela proximidade ao centro do bloco. A distância é ",
+                     "euclidiana no espaço padronizado de rótulos, instâncias, ",
+                     "cardinalidade e densidade, todos em log10. MeanIR não é pareado e ",
+                     "entra nas análises como covariável."),
+    column_labels = c("Conjunto", "Domínio", "Rótulos", "Instâncias", "Pares",
+                      "Cardinalidade", "Densidade", "MeanIR", "Distância ao centro"),
+    align = c("l", "l", rep("r", 7)), size = "\footnotesize")
+}

@@ -1,0 +1,260 @@
+ROTEIRO DE APRESENTACAO CURTA
+Medidas de similaridade sobre a tabela de contingencia (a, b, c, d) em dados multirrotulo
+
+Todo numero citado aqui foi calculado sobre 7 conjuntos de dados e 114.330 pares de
+rotulos. Os numeros de concordancia sao
+identicos com 6 ou com 13 medidas, porque cada par de medidas e comparado de forma
+independente dos demais; foi conferido.
+
+Base: Similarity-Measures/, execucao de 2026-09-03.
+
+
+  Jaccard          a / (a + b + c)                      ignora d, peso 1 em b+c
+  Dice             2a / (2a + b + c)                    ignora d, peso 1/2 em b+c
+  Sokal-Michener   (a + d) / n                          usa d,    peso 1 em b+c
+  Rogers-Tanimoto  (a + d) / (a + 2(b + c) + d)         usa d,    peso 2 em b+c
+  Phi              (ad - bc) / sqrt((a+b)(a+c)(b+d)(c+d))   dependencia estatistica
+  NMI              I(i;j) / sqrt(H(i)H(j))                  informacao
+
+Justificativa a dar em voz alta, que e o que instrucao.txt cobra na secao 4: cada par
+vizinho difere em exatamente um termo da formula, entao a diferenca observada entre eles
+e atribuivel aquele termo e a mais nada. Comparar Jaccard com Ochiai, por exemplo,
+misturaria o efeito de d com o da forma do denominador, e nao se saberia qual dos dois
+produziu a diferenca.
+
+
+Em 105.098 dos 114.330 pares analisados, ou seja
+92%, a ausencia conjunta d passa de 80% das instancias. Multirrotulo e esparso, e d e o
+termo dominante.
+
+-------------------------------------------------------------------------------
+SLIDE 2. As 6 medidas e o criterio (1 min)
+-------------------------------------------------------------------------------
+
+Mostrar a tabela do recorte acima. Dizer as tres perguntas:
+
+  i)   o que muda ao contar a ausencia conjunta d como concordancia
+  ii)  o que muda ao penalizar mais ou menos a discordancia b + c
+  iii) coocorrencia, dependencia estatistica e informacao dizem a mesma coisa?
+
+-------------------------------------------------------------------------------
+SLIDE 3. Pergunta ii, penalizar b+c (2 min)
+-------------------------------------------------------------------------------
+
+Comeca pela pergunta cuja resposta e negativa. E rapida e limpa o terreno.
+
+  PERGUNTA   Mudar o peso da discordancia muda a comparacao entre pares de rotulos?
+  HIPOTESE   Penalizar mais b + c derruba os pares discordantes e deveria reordenar.
+  RESULTADO  Muda a escala, nao muda a ordem. Exatamente zero reordenacoes.
+
+  Jaccard x Dice              Pearson 0,991   Spearman 1,000   topo comum 1,000
+  Sokal-Michener x Rogers-T.  Pearson 0,997   Spearman 1,000   topo comum 1,000
+  [tables/concordancia-medidas.csv]
+
+  E nao e coincidencia amostral, e identidade algebrica, verificada com tolerancia 1e-12
+  sobre os 114.330 pares reais:
+
+     Dice = 2J / (1 + J)                 Rogers-Tanimoto = SM / (2 - SM)
+  [experiments/05-check-measures.R, parte B]
+
+  Ambas sao funcoes monotonas crescentes, logo preservam a ordem por construcao.
+
+  ANALISE    Dice nao e uma medida diferente de Jaccard para quem usa ranking, e uma
+             reparametrizacao dela. Vale o mesmo para Rogers-Tanimoto e Sokal-Michener.
+  CONCLUSAO  O peso sobre b + c e uma escolha de escala. Quem compara pares por ordem
+             pode ignorar esse eixo; quem usa o valor absoluto como limiar, nao.
+
+Esse slide ja entrega a distincao que instrucao.txt cobra em "COMO AS MEDIDAS ESTAO
+SENDO COMPARADAS": valores diferentes com a mesma ordenacao.
+
+
+
+
+-------------------------------------------------------------------------------
+SLIDE 4. Pergunta i, ignorar d (4 min, o centro da apresentacao)
+-------------------------------------------------------------------------------
+
+  PERGUNTA   O que muda ao contar a ausencia conjunta como concordancia?
+  HIPOTESE   Em dados esparsos, medidas que somam d inflam a similaridade.
+  RESULTADO  Mais forte que a hipotese: nao so inflam, invertem a ordem.
+
+  Jaccard x Sokal-Michener   Pearson -0,273   Spearman -0,448   topo comum 0,000
+  [tables/concordancia-medidas.csv]
+
+  Ler em voz alta o que significa topo comum 0,000: entre os 20 pares de rotulos mais
+  similares segundo Jaccard e os 20 mais similares segundo Sokal-Michener, a
+  sobreposicao e vazia. As duas medidas nao discordam de grau, discordam de objeto.
+
+  Mediana dos valores nos 7 conjuntos:
+     Jaccard 0,0024      Sokal-Michener 0,909
+     Jaccard acima de 0,5 em 0,01% dos pares; Sokal-Michener em 100% dos pares
+  [tables/resumo-medidas.csv]
+
+  O EXEMPLO QUE FECHA O ARGUMENTO, conjunto enron, 1.378 pares:
+
+     par D.D18 / D.D17     a=0  b=1  c=2  d=1699  n=1702   d/n = 0,998
+        Jaccard        0,0000   posicao 676 de 1378
+        Sokal-Michener 0,9982   posicao 1 de 1378
+        Phi           -0,0008   posicao 411 de 1378
+
+     Dois rotulos que NUNCA aparecem juntos sao o par mais similar do conjunto inteiro
+     segundo Sokal-Michener. E a mesma tabela 2x2 nos dois casos.
+
+     par B.B2 / B.B1       a=578 b=335 c=102 d=687  n=1702  d/n = 0,404
+        Jaccard        0,5695   posicao 1 de 1378
+        Sokal-Michener 0,7432   posicao 1175 de 1378
+
+     O par que de fato mais coocorre esta no ultimo sexto do ranking de Sokal-Michener.
+
+  A DIVERGENCIA E FUNCAO DE d/n, mediana de |Sokal-Michener menos Jaccard| por faixa,
+  sobre os 7 conjuntos:
+
+     d/n em [0; 0,2]     0,101
+     d/n em (0,2; 0,4]   0,296
+     d/n em (0,4; 0,6]   0,471
+     d/n em (0,6; 0,8]   0,676
+     d/n em (0,8; 1]     0,995      <- 92% dos pares estao aqui
+
+  E o experimento controlado mostra o mecanismo isolado: mantendo a, b e c fixos e so
+  acrescentando instancias em que nenhum dos dois rotulos aparece, Jaccard fica constante
+  e Sokal-Michener sobe ate 1. Nada sobre a relacao entre os rotulos mudou.
+  [figures/apresentacao/slide4-d-puro.pdf]
+
+  ANALISE    d nao e uma informacao adicional sobre o par, e a informacao sobre o
+             tamanho do conjunto. Em dado esparso, ordenar por Sokal-Michener e quase
+             ordenar por raridade, e por isso a correlacao com Jaccard e negativa.
+  CONCLUSAO  Ignorar ou nao ignorar d nao e um detalhe de normalizacao. Decide o que a
+             matriz de similaridade significa.
+
+
+FIGURAS, todas ja geradas com as 6 medidas em figures/apresentacao/:
+   slide4-jaccard-contra-sokal-michener.pdf   um ponto por par, cor pela ausencia
+                                              conjunta. A nuvem cai para a direita e para
+                                              baixo conforme d/n cresce. E a imagem que
+                                              resume o slide inteiro.
+   slide4-efeito-ausencia-conjunta.pdf        valor de cada medida contra d/n, dado real
+   slide4-d-puro.pdf                          mecanismo isolado, sem dados reais
+   slide4-concordancia-topo.pdf               matriz de sobreposicao do topo, o 0,000
+   slide4-exemplo-pares.csv e .tex            a tabela dos pares acima, formatada
+
+
+
+
+
+-------------------------------------------------------------------------------
+SLIDE 5. Pergunta iii, coocorrencia x dependencia x informacao (3 min)
+-------------------------------------------------------------------------------
+
+  PERGUNTA   Coocorrencia alta significa dependencia entre os rotulos?
+  HIPOTESE   Nao. Coocorrencia mede frequencia conjunta; dependencia mede desvio do
+             esperado sob independencia; informacao mede reducao de incerteza.
+
+  Jaccard x Phi   Pearson 0,646   Spearman 0,362   topo comum 0,481
+  Jaccard x NMI   Pearson 0,615   Spearman 0,062   topo comum 0,379
+  Phi     x NMI   Pearson 0,509   Spearman -0,599  topo comum 0,739
+  [tables/concordancia-medidas.csv]
+
+  Tres leituras, uma por linha:
+
+  1. Jaccard e Phi concordam sobre metade do topo e pouco sobre o resto. Coocorrencia
+     alta puxa dependencia positiva, mas so no extremo superior.
+
+  2. Jaccard e NMI tem Spearman 0,062, praticamente ordenacoes independentes. Coocorrer
+     muito e informar muito sao coisas diferentes.
+
+  3. Phi e NMI concordam sobre 74% do topo e tem Spearman negativo. Explicacao: NMI nao
+     distingue o sinal da associacao. Dois rotulos que nunca coocorrem carregam tanta
+     informacao um sobre o outro quanto dois rotulos identicos. Phi separa os dois casos
+     com sinal, NMI os empilha no mesmo valor alto.
+
+  O TERCEIRO PAR DO EXEMPLO, mesmo conjunto enron, fecha a ideia com um caso concreto:
+
+     par B.B11 / D.D3      a=5  b=2  c=17  d=1678
+        NMI            0,2488   posicao 1 de 1378
+        Phi            0,3990   posicao 2
+        Jaccard        0,2083   posicao 12
+        Sokal-Michener 0,9888   posicao 77
+
+     O par que mais informa nao e o que mais coocorre. Sao 5 coocorrencias apenas, mas
+     concentradas: quando D.D3 aparece, B.B11 quase sempre aparece junto. Jaccard ve
+     pouca coocorrencia absoluta e o coloca em 12; NMI ve reducao de incerteza e o coloca
+     em 1. Nenhuma das duas esta errada, elas medem coisas diferentes.
+  [tables/apresentacao/slide4-exemplo-pares.csv]
+
+  ANALISE    As tres familias nao sao versoes mais ou menos refinadas da mesma coisa.
+             Respondem a perguntas diferentes: com que frequencia ocorrem juntos, quanto
+             isso se afasta do acaso, e quanto saber um reduz a incerteza sobre o outro.
+  CONCLUSAO  A pergunta "esses dois rotulos sao relacionados" nao tem resposta unica sem
+             antes dizer qual das tres nocoes esta em jogo.
+
+FIGURA: figures/apresentacao/slide5-correlacao-medidas.pdf
+
+
+-------------------------------------------------------------------------------
+SLIDE 6. O que isso responde da hipotese (1,5 min)
+-------------------------------------------------------------------------------
+
+Retomar a hipotese do projeto e marcar o que ja tem evidencia:
+
+  1. As medidas nao sao equivalentes.
+     PARCIAL. Sao equivalentes por reparametrizacao dentro do mesmo m (Jaccard e Dice,
+     Sokal-Michener e Rogers-Tanimoto, Spearman 1,000), e nao equivalentes entre m
+     diferentes (Jaccard e Sokal-Michener, topo comum 0,000). O resultado e mais preciso
+     que a hipotese original.
+
+  2. O papel de (a, b, c, d) e decisivo.
+     CONFIRMADO, e com os dois efeitos separados: ignorar d muda valor e ordem; penalizar
+     b + c muda so o valor.
+
+  3. A esparsidade influencia fortemente.
+     CONFIRMADO e quantificado: a divergencia entre Jaccard e Sokal-Michener cresce
+     monotonicamente com d/n, de 0,101 a 0,995.
+
+  4. A interpretacao depende da medida.
+     CONFIRMADO pelo exemplo do enron: o mesmo par e o primeiro colocado numa medida e o
+     676 em outra.
+
+
+===============================================================================
+O QUE JA TEMOS, PRONTO PARA USAR
+===============================================================================
+
+MATERIAL DA APRESENTACAO, ja gerado com as 6 medidas e pronto para os slides, em
+Similarity-Measures/figures/apresentacao/ e tables/apresentacao/. Reproduzivel com
+  Rscript notebooks/apresentacao.R
+
+  slide3-valor-contra-ranking.pdf              SLIDE 3
+  slide4-jaccard-contra-sokal-michener.pdf     SLIDE 4, a figura central
+  slide4-efeito-ausencia-conjunta.pdf          SLIDE 4
+  slide4-d-puro.pdf                            SLIDE 4
+  slide4-concordancia-topo.pdf                 SLIDE 4
+  slide5-correlacao-medidas.pdf                SLIDE 5
+  reserva-distribuicao.pdf                     R2
+  reserva-dendrograma.pdf                      R1
+  reserva-poder-discriminativo.pdf             R2
+  slide4-exemplo-pares.csv e .tex              SLIDES 4 e 5, os tres pares concretos
+  concordancia-medidas.csv                     todos os numeros dos slides 3, 4 e 5
+  resumo-medidas.csv                           medianas e proporcao acima de 0,5
+
+O pipeline completo, com as 13 medidas, continua intacto em figures/ e tables/:
+  pares-efeito-ausencia-conjunta.pdf   valor contra d/n, por medida        SLIDE 4
+  controlado-d-puro.pdf                mecanismo de d isolado              SLIDE 4
+  concordancia-topo.pdf                sobreposicao do topo, matriz        SLIDE 4
+  correlacao-medidas.pdf               correlacao entre medidas            SLIDE 5
+  dendrograma-medidas.pdf              grupos redundantes                  R1
+  medidas-distribuicao.pdf             distribuicao dos valores            R2
+  valor-contra-ranking.pdf             valor contra ranking                SLIDE 3
+  controlado-efeito-frequencia.pdf     esparsidade isolada                 reserva
+  controlado-efeito-associacao.pdf     associacao isolada                  reserva
+
+Tabelas em Similarity-Measures/tables/:
+  concordancia-medidas.csv    todos os numeros dos slides 3, 4 e 5
+  resumo-medidas.csv          medianas, desvios, proporcao acima de 0,5
+  grupos-redundantes.csv      R1
+  poder-discriminativo.csv    R2
+  controlado-cenarios.csv     seis cenarios sinteticos, valor de cada medida
+
+Verificacao: experiments/05-check-measures.R, 85 verificacoes, todas passando. Serve de
+resposta se perguntarem se as formulas estao certas.
+
+

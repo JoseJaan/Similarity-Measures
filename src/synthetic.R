@@ -124,3 +124,37 @@ disagreement_grid <- function(n = DISAGREEMENT_N, a = DISAGREEMENT_A,
   grid$n <- n
   grid[grid$d >= 0, , drop = FALSE]
 }
+
+## Coocorrência pura: n e as duas frequências marginais ficam fixos, e só a varia, dentro
+## dos limites de Fréchet max(0, r + s - n) e min(r, s). Fora desse intervalo não existe
+## tabela de contingência com essas marginais.
+##
+## É a forma mais limpa da pergunta "qual o impacto de considerar apenas a coocorrência":
+## como as marginais não se mexem, b, c e d ficam determinados por a, e toda variação de
+## qualquer medida na curva é resposta a a e a mais nada. Se duas medidas produzem curvas
+## monótonas nesse eixo, elas ordenam esses pares de forma idêntica, e a diferença entre
+## elas só pode aparecer quando as marginais mudam.
+COOCCURRENCE_N <- 1000
+COOCCURRENCE_FREQUENCIES <- c(0.05, 0.20, 0.50)
+
+cooccurrence_grid <- function(n = COOCCURRENCE_N, frequencies = COOCCURRENCE_FREQUENCIES,
+                              steps = 60) {
+  pairs <- expand.grid(p_i = frequencies, p_j = frequencies, KEEP.OUT.ATTRS = FALSE)
+  pairs <- pairs[pairs$p_i <= pairs$p_j, , drop = FALSE]
+
+  grid <- do.call(rbind, lapply(seq_len(nrow(pairs)), function(k) {
+    r <- n * pairs$p_i[k]
+    s <- n * pairs$p_j[k]
+    a <- seq(max(0, r + s - n), min(r, s), length.out = steps)
+    data.frame(p_i = pairs$p_i[k], p_j = pairs$p_j[k], a = a,
+               ## a coocorrência como fração do máximo possível, para as curvas de
+               ## marginais diferentes ficarem no mesmo eixo
+               a_relative = if (min(r, s) > 0) a / min(r, s) else 0,
+               marginals = paste0(formatC(pairs$p_i[k], format = "f", digits = 2,
+                                          decimal.mark = ","), " e ",
+                                  formatC(pairs$p_j[k], format = "f", digits = 2,
+                                          decimal.mark = ",")),
+               stringsAsFactors = FALSE)
+  }))
+  grid_contingency(grid, n)
+}

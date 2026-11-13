@@ -1,6 +1,6 @@
 #!/bin/sh
-# Executa o pipeline completo: selecao, contingencia, analise, experimento controlado
-# e verificacao das medidas.
+# Executa o pipeline completo: selecao, contingencia, analise, experimento controlado,
+# verificacao das medidas, as cinco perguntas de pesquisa e o recorte do TCC.
 #
 # Uso: ./run.sh
 #
@@ -26,3 +26,5 @@ Rscript experiments/02-contingency.R
 Rscript experiments/03-analyze.R
 Rscript experiments/04-controlled.R
 Rscript experiments/05-check-measures.R
+Rscript experiments/06-questions.R
+Rscript experiments/07-tcc.R

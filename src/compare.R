@@ -37,6 +37,12 @@ agreement <- function(sim) {
   by_dataset(sim, function(block) agreement_between_measures(value_matrix(block)))
 }
 
+## A mesma concordância, só nos pares que coocorrem. Os pares com a = 0 empatam no
+## mínimo de várias medidas, e esse bloco de empates sustenta parte da correlação de ordem.
+agreement_cooccurring <- function(sim) {
+  agreement(sim[sim$a > 0, , drop = FALSE])
+}
+
 ## Uma linha por medida e conjunto, com o quanto a medida separa os pares entre si.
 discrimination <- function(sim) {
   by_dataset(sim, function(block) discriminative_power(value_matrix(block)))
@@ -202,6 +208,151 @@ median_dataset <- function(sim) {
   datasets[which.min(abs(labels - stats::median(labels)))]
 }
 
+## Deslocamento de posição de cada par entre duas medidas.
+##
+## Responde à pergunta de instrucao.txt sobre um par que aparece no topo de uma medida e
+## não no de outra: aqui o deslocamento é o próprio dado, e a pergunta vira o que explica
+## o deslocamento. Devolve uma linha por par, com a posição relativa em cada uma das duas
+## medidas, a diferença com sinal e as características do par que podem explicá-la.
+##
+## A posição é relativa, em [0, 1], porque conjuntos com números de rótulos diferentes têm
+## números de pares muito diferentes e as posições absolutas não seriam comparáveis.
+rank_displacement <- function(sim, reference, target,
+                              features = c("p_min", "p_max", "imbalance", "support",
+                                           "local_sparsity")) {
+  features <- intersect(features, names(sim))
+  by_dataset(sim, function(block) {
+    ok <- is.finite(block[[reference]]) & is.finite(block[[target]])
+    if (sum(ok) < 3) return(NULL)
+    rows <- block[ok, , drop = FALSE]
+    scale <- function(v) (rank(-v) - 1) / (length(v) - 1)
+    from <- scale(rows[[reference]])
+    to <- scale(rows[[target]])
+    data.frame(reference = reference, target = target,
+               i = rows$i, j = rows$j,
+               position_reference = from, position_target = to,
+               displacement = to - from,
+               rows[, features, drop = FALSE],
+               stringsAsFactors = FALSE)
+  })
+}
+
+## O que explica o deslocamento: correlação de Spearman entre o deslocamento e cada
+## característica do par, conjunto a conjunto. Uma linha por conjunto, característica e
+## par de medidas.
+displacement_drivers <- function(displacement,
+                                 features = c("p_min", "p_max", "imbalance", "support",
+                                              "local_sparsity")) {
+  features <- intersect(features, names(displacement))
+  by_dataset(displacement, function(block) {
+    do.call(rbind, lapply(features, function(feature) {
+      data.frame(reference = block$reference[1], target = block$target[1],
+                 feature = feature,
+                 rho = paired_spearman(block$displacement, block[[feature]]),
+                 median_abs = stats::median(abs(block$displacement)),
+                 n = nrow(block), stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## Composição do topo de cada medida por tercil de frequência do rótulo mais raro do par.
+##
+## Se uma medida põe no topo quase só pares de rótulos frequentes, ela está respondendo à
+## frequência. A comparação é com a composição do conjunto inteiro, que é a referência de
+## um topo sem viés.
+top_composition <- function(sim, k = TOP_SIZE, feature = "p_min",
+                            bands = tercile_bands()) {
+  by_dataset(sim, function(block) {
+    group <- bands(block[[feature]])
+    reference <- prop.table(table(group))
+    do.call(rbind, lapply(measure_columns(block), function(id) {
+      value <- block[[id]]
+      ok <- which(is.finite(value))
+      if (length(ok) < k) return(NULL)
+      top <- ok[utils::head(order(value[ok], decreasing = TRUE), k)]
+      counts <- table(factor(group[top], levels = levels(group)))
+      data.frame(measure = id, band = levels(group),
+                 share = as.numeric(counts) / k,
+                 share_all = as.numeric(reference),
+                 k = k, stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## Células cruzadas de frequência: tercil do rótulo mais raro por tercil do mais
+## frequente, que separa raro com raro, raro com frequente e frequente com frequente.
+##
+## Os tercis são calculados dentro de cada conjunto, porque a frequência típica de um
+## rótulo muda muito de um conjunto para outro e "raro" só faz sentido em relação ao
+## próprio conjunto.
+frequency_cells <- function(sim, measures = measure_columns(sim),
+                            bands = tercile_bands()) {
+  by_dataset(sim, function(block) {
+    low <- bands(block$p_min)
+    high <- bands(block$p_max)
+    cell <- factor(paste(low, high, sep = " / "),
+                   levels = as.vector(t(outer(levels(low), levels(high),
+                                              paste, sep = " / "))))
+    do.call(rbind, lapply(measures, function(id) {
+      value <- block[[id]]
+      do.call(rbind, lapply(levels(cell), function(level) {
+        v <- finite_values(value[which(cell == level)])
+        if (length(v) == 0) return(NULL)
+        data.frame(measure = id, cell = level,
+                   low = sub(" / .*$", "", level), high = sub("^.* / ", "", level),
+                   median = stats::median(v), mean = mean(v), n = length(v),
+                   stringsAsFactors = FALSE)
+      }))
+    }))
+  })
+}
+
+## Resposta de cada medida à inflação de ausência conjunta, sobre a tabela produzida por
+## `pad_contingency()` e passada por `similarities()`.
+##
+## Duas formas de robustez, medidas separadamente porque não são a mesma coisa:
+##   `drift`      quanto o valor mediano se afasta do valor sem inflação
+##   `spearman`   quanto a ordenação dos pares sobrevive à inflação
+## Uma medida pode ter deriva grande e ordenação intacta, e nesse caso continua servindo
+## para ranquear pares embora o número em si não seja comparável entre conjuntos.
+sparsity_robustness <- function(sim, measures = measure_columns(sim)) {
+  by_dataset(sim, function(block) {
+    levels_ <- sort(unique(block$added))
+    baseline <- block[block$added == levels_[1], , drop = FALSE]
+    do.call(rbind, lapply(measures, function(id) {
+      reference <- baseline[[id]]
+      start <- stats::median(finite_values(reference))
+      do.call(rbind, lapply(levels_, function(m) {
+        rows <- block[block$added == m, , drop = FALSE]
+        value <- rows[[id]]
+        data.frame(measure = id, added = m,
+                   padding = rows$padding[1],
+                   median = stats::median(finite_values(value)),
+                   drift = stats::median(finite_values(value)) - start,
+                   spearman = paired_spearman(value, reference),
+                   n_pairs = sum(is.finite(value)),
+                   stringsAsFactors = FALSE)
+      }))
+    }))
+  })
+}
+
+## Fração de pares que a medida coloca a menos de `tolerance` do seu próprio máximo no
+## conjunto. É o colapso: quanto maior, menos a medida distingue os pares entre si.
+value_collapse <- function(sim, measures = measure_columns(sim), tolerance = 0.01) {
+  by_dataset(sim, function(block) {
+    do.call(rbind, lapply(measures, function(id) {
+      v <- finite_values(block[[id]])
+      if (length(v) == 0) return(NULL)
+      data.frame(measure = id,
+                 near_max = mean(v > max(v) - tolerance),
+                 near_min = mean(v < min(v) + tolerance),
+                 span = max(v) - min(v),
+                 n_pairs = length(v), stringsAsFactors = FALSE)
+    }))
+  })
+}
+
 ## ---------------------------------------------------------------------------------
 ## Propriedades globais do conjunto de dados
 ##
@@ -254,6 +405,338 @@ property_association <- function(sim, properties = names(PROPERTY_LABELS)) {
                  family = measure_family(id),
                  property = prop, property_name = unname(PROPERTY_LABELS[[prop]]),
                  n = nrow(block), rho = span[1], lower = span[2], upper = span[3],
+                 stringsAsFactors = FALSE)
+    }))
+  }))
+}
+
+## ---------------------------------------------------------------------------------
+## Questões exploratórias do TCC
+##
+## Cada verbo abaixo serve a uma das questões QP1 a QP7 de experiments/07-tcc.R. Como os
+## demais, calcula dentro de cada conjunto e devolve um data frame.
+## ---------------------------------------------------------------------------------
+
+## Medidas que não dependem de d: só a, b e c entram na fórmula.
+IGNORES_D <- c("jaccard", "dice", "sokal_sneath_1", "ochiai", "simpson", "kulczynski2")
+
+## Medidas com valores em [-1, 1], que precisam ser levadas a [0, 1] antes de virar
+## dissimilaridade.
+SIGNED_MEASURES <- c("phi", "yule_q", "hamann")
+
+## Correlação desprezível segundo SCHOBER, BOER e SCHWARTE (2018), usada como limiar de Phi.
+WEAK_ASSOCIATION <- 0.1
+
+## Corte da árvore de medidas para os grupos aproximados: correlação de Spearman em
+## módulo de pelo menos 0,7.
+STRONG_CORRELATION_CUT <- 0.3
+
+## Linhas de `agreement()` de um par de medidas, em qualquer ordem.
+agreement_of <- function(ag, x, y) {
+  ag[(ag$measure_a == x & ag$measure_b == y) | (ag$measure_a == y & ag$measure_b == x), ,
+     drop = FALSE]
+}
+
+## QP2. Concordância das medidas entre si dentro de cada conjunto, pelo W de Kendall com
+## as medidas como avaliadores e os pares de rótulos como objetos.
+measure_concordance <- function(sim, measures = measure_columns(sim)) {
+  by_dataset(sim, function(block) {
+    w <- kendall_w(value_matrix(block, measures))
+    data.frame(w = w[["w"]], chi2 = w[["chi2"]], p = w[["p"]], n_pairs = w[["n"]],
+               n_measures = length(measures), stringsAsFactors = FALSE)
+  })
+}
+
+## QP2. Consistência entre conjuntos: os conjuntos ordenam os pares de medidas da mesma
+## forma quanto à concordância? W de Kendall com os conjuntos como avaliadores.
+agreement_consistency <- function(ag, column = "spearman") {
+  key <- paste(ag$measure_a, ag$measure_b, sep = " x ")
+  M <- tapply(ag[[column]], list(key, ag$dataset), function(v) v[1])
+  w <- kendall_w(M)
+  data.frame(statistic = column, w = w[["w"]], chi2 = w[["chi2"]], p = w[["p"]],
+             n_measure_pairs = w[["n"]], n_datasets = ncol(M), stringsAsFactors = FALSE)
+}
+
+## QP3. Efeito de d: a concordância de Jaccard com uma medida que usa d contra a
+## concordância com outra que também ignora d, conjunto a conjunto.
+d_effect <- function(ag, reference = "jaccard", with_d = "sokal_michener",
+                     without_d = "ochiai") {
+  a <- agreement_of(ag, reference, with_d)
+  b <- agreement_of(ag, reference, without_d)
+  d <- merge(a[, c("dataset", "spearman", "top")], b[, c("dataset", "spearman", "top")],
+             by = "dataset", suffixes = c("_with_d", "_without_d"))
+  d$reference <- reference
+  d$with_d <- with_d
+  d$without_d <- without_d
+  d
+}
+
+## QP3. Correlação em módulo, mediana dentro do grupo que ignora d, dentro do grupo que
+## usa d e entre os dois.
+d_groups <- function(ag) {
+  ignores_a <- ag$measure_a %in% IGNORES_D
+  ignores_b <- ag$measure_b %in% IGNORES_D
+  relation <- ifelse(ignores_a & ignores_b, "Ambas ignoram d",
+                     ifelse(!ignores_a & !ignores_b, "Ambas usam d", "Entre grupos"))
+  stats::aggregate(data.frame(spearman = abs(ag$spearman), top = ag$top),
+                   by = list(dataset = ag$dataset, relation = relation),
+                   FUN = stats::median, na.rm = TRUE)
+}
+
+## QP5. Coocorrência alta sem dependência e dependência alta sem coocorrência. Entre os k
+## pares de maior `cooccurrence`, a fração com dependência fraca e a fração com dependência
+## negativa; entre os k de maior `dependence`, a fração que fica fora dos k de maior
+## `cooccurrence`. O mesmo k da sobreposição do topo em `agreement()`.
+cooccurrence_dependence <- function(sim, cooccurrence = "jaccard", dependence = "phi",
+                                    k = TOP_SIZE, weak = WEAK_ASSOCIATION) {
+  by_dataset(sim, function(block) {
+    x <- block[[cooccurrence]]
+    y <- block[[dependence]]
+    ok <- is.finite(x) & is.finite(y)
+    x <- x[ok]
+    y <- y[ok]
+    top_x <- utils::head(order(x, decreasing = TRUE), k)
+    top_y <- utils::head(order(y, decreasing = TRUE), k)
+    data.frame(cooccurrence = cooccurrence, dependence = dependence,
+               n_top_cooccurrence = length(top_x),
+               weak_dependence = mean(abs(y[top_x]) < weak),
+               negative_dependence = mean(y[top_x] < 0),
+               n_top_dependence = length(top_y),
+               outside_cooccurrence = mean(!top_y %in% top_x),
+               spearman = paired_spearman(x, y), stringsAsFactors = FALSE)
+  })
+}
+
+## QP1. Valores indefinidos por medida: onde a fórmula divide zero por zero.
+undefined_values <- function(sim, measures = measure_columns(sim)) {
+  by_dataset(sim, function(block) {
+    do.call(rbind, lapply(measures, function(id) {
+      v <- block[[id]]
+      data.frame(measure = id, n_undefined = sum(!is.finite(v)),
+                 share_undefined = mean(!is.finite(v)), n_pairs = length(v),
+                 stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## QP4. Sokal-Michener ordena por raridade. Como SM = 1 - (b + c)/n e
+## b + c = (a + b) + (a + c) - 2a, com a = 0 o valor depende só da soma das marginais.
+rarity_order <- function(sim, measure = "sokal_michener") {
+  by_dataset(sim, function(block) {
+    rarity <- -(block$p_i + block$p_j)
+    never <- block$a == 0
+    v <- block[[measure]]
+    data.frame(measure = measure,
+               rho_all = paired_spearman(v, rarity),
+               rho_cooccurring = paired_spearman(v[!never], rarity[!never]),
+               rho_never = paired_spearman(v[never], rarity[never]),
+               share_never = mean(never), stringsAsFactors = FALSE)
+  })
+}
+
+## QP6. Teto de Russell-Rao: a/n nunca passa de min(p_i, p_j).
+frequency_ceiling <- function(sim, measure = "russel_rao") {
+  by_dataset(sim, function(block) {
+    v <- block[[measure]]
+    at_ceiling <- block$a > 0 & block$a == pmin(block$a + block$b, block$a + block$c)
+    data.frame(measure = measure,
+               rho_p_min = paired_spearman(v, block$p_min),
+               ceiling_used = stats::median(v[block$a > 0] / block$p_min[block$a > 0]),
+               above_ceiling = sum(v > block$p_min + 1e-12, na.rm = TRUE),
+               share_at_ceiling = mean(at_ceiling),
+               share_never = mean(block$a == 0), stringsAsFactors = FALSE)
+  })
+}
+
+## QP5. NMI não distingue o sinal da associação: fração dos k pares de maior NMI em que
+## Phi é negativo, isto é, em que os rótulos se evitam.
+sign_blindness <- function(sim, information = "nmi", signed = "phi", k = TOP_SIZE) {
+  by_dataset(sim, function(block) {
+    x <- block[[information]]
+    y <- block[[signed]]
+    ok <- which(is.finite(x) & is.finite(y))
+    top <- ok[utils::head(order(x[ok], decreasing = TRUE), k)]
+    data.frame(information = information, signed = signed, k = length(top),
+               negative_in_top = mean(y[top] < 0),
+               never_in_top = mean(block$a[top] == 0),
+               share_negative = mean(y[ok] < 0),
+               rho_signed = paired_spearman(x, y),
+               rho_absolute = paired_spearman(x, abs(y)), stringsAsFactors = FALSE)
+  })
+}
+
+## QP4. Saturação de Yule Q: com a = 0 e b, c, d > 0 o valor é -1, qualquer que seja o
+## resto da tabela; com bc = 0 e ad > 0, é 1.
+saturation <- function(sim, measure = "yule_q") {
+  by_dataset(sim, function(block) {
+    v <- block[[measure]]
+    finite <- is.finite(v)
+    data.frame(measure = measure,
+               share_never = mean(block$a == 0),
+               share_minus_one = mean(finite & abs(v + 1) < 1e-12),
+               share_plus_one = mean(finite & abs(v - 1) < 1e-12),
+               share_undefined = mean(!finite),
+               prop_distinct = length(unique(v[finite])) / max(1, sum(finite)),
+               stringsAsFactors = FALSE)
+  })
+}
+
+## QP1. Faixas de interpretação relativas à independência. Para cada medida, o valor
+## esperado se os rótulos fossem independentes, com as marginais que têm, e os quantis do
+## valor observado. Um mesmo número cai em faixas diferentes conforme a medida.
+interpretation_bands <- function(sim, measures = measure_columns(sim)) {
+  paired <- with_independence(sim, measures)
+  by_dataset(paired, function(block) {
+    do.call(rbind, lapply(measures, function(id) {
+      rows <- block[block$measure == id, , drop = FALSE]
+      v <- finite_values(rows$observed)
+      if (length(v) == 0) return(NULL)
+      q <- stats::quantile(v, c(0.5, 0.75, 0.9, 0.99), names = FALSE)
+      ok <- is.finite(rows$observed) & is.finite(rows$expected)
+      data.frame(measure = id,
+                 expected = stats::median(finite_values(rows$expected)),
+                 p50 = q[1], p75 = q[2], p90 = q[3], p99 = q[4],
+                 above_expected = mean(rows$observed[ok] > rows$expected[ok]),
+                 stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## QP7. Em cada conjunto, o par com o maior deslocamento de posição entre duas medidas,
+## com sua tabela de contingência e sua posição relativa em todas as medidas (0 é o topo).
+example_pairs <- function(sim, reference = "jaccard", target = "sokal_michener") {
+  measures <- measure_columns(sim)
+  by_dataset(sim, function(block) {
+    displacement <- rank_displacement(block, reference, target)
+    if (is.null(displacement)) return(NULL)
+    chosen <- displacement[which.max(abs(displacement$displacement)), , drop = FALSE]
+    row <- which(block$i == chosen$i & block$j == chosen$j)
+    positions <- vapply(measures, function(id) {
+      v <- block[[id]]
+      if (!is.finite(v[row])) return(NA_real_)
+      (rank(-v, na.last = "keep", ties.method = "average")[row] - 1) /
+        (sum(is.finite(v)) - 1)
+    }, numeric(1))
+    cbind(data.frame(label_i = block$label_i[row], label_j = block$label_j[row],
+                     a = block$a[row], b = block$b[row], c = block$c[row],
+                     d = block$d[row], stringsAsFactors = FALSE),
+          as.data.frame(as.list(positions)))
+  })
+}
+
+## QP2. Grupos de medidas em cada conjunto separadamente, pelo mesmo critério de
+## cluster_measures(), e a estabilidade desses grupos entre conjuntos pelo ARI.
+measure_partitions <- function(sim, cut = STRONG_CORRELATION_CUT) {
+  by_dataset(sim, function(block) {
+    rho <- without_missing_correlations(correlation(value_matrix(block), "spearman"))
+    tree <- stats::hclust(stats::as.dist(1 - abs(rho)), method = "average")
+    group <- stats::cutree(tree, h = cut)
+    data.frame(measure = names(group), group = as.integer(group),
+               stringsAsFactors = FALSE)
+  })
+}
+
+## ARI entre as partições de cada par de unidades (conjuntos, ou medidas), sobre os
+## itens que as duas têm em comum.
+partition_agreement <- function(partitions, unit, item) {
+  units <- unique(partitions[[unit]])
+  if (length(units) < 2) return(NULL)
+  combos <- utils::combn(units, 2)
+  do.call(rbind, lapply(seq_len(ncol(combos)), function(k) {
+    x <- partitions[partitions[[unit]] == combos[1, k], , drop = FALSE]
+    y <- partitions[partitions[[unit]] == combos[2, k], , drop = FALSE]
+    shared <- intersect(x[[item]], y[[item]])
+    data.frame(unit_a = combos[1, k], unit_b = combos[2, k],
+               ari = adjusted_rand_index(x$group[match(shared, x[[item]])],
+                                         y$group[match(shared, y[[item]])]),
+               stringsAsFactors = FALSE)
+  }))
+}
+
+## QP7. Vizinho mais próximo de cada rótulo segundo cada medida, sem parâmetro a escolher.
+## O vizinho é o conjunto dos rótulos de maior similaridade, para não decidir empates
+## arbitrariamente; pares de valor indefinido ficam de fora.
+nearest_neighbors <- function(block, id, q) {
+  v <- block[[id]]
+  ok <- is.finite(v)
+  S <- matrix(NA_real_, q, q)
+  S[cbind(block$i[ok], block$j[ok])] <- v[ok]
+  S[cbind(block$j[ok], block$i[ok])] <- v[ok]
+  lapply(seq_len(q), function(label) {
+    row <- S[label, ]
+    if (all(is.na(row))) return(integer(0))
+    which(row == max(row, na.rm = TRUE))
+  })
+}
+
+## Para cada par de medidas, a sobreposição de Jaccard entre os vizinhos de cada rótulo,
+## média sobre os rótulos, e a fração de rótulos com exatamente os mesmos vizinhos.
+neighbor_agreement <- function(sim, measures = measure_columns(sim)) {
+  by_dataset(sim, function(block) {
+    q <- max(c(block$i, block$j))
+    neighbors <- lapply(stats::setNames(measures, measures), nearest_neighbors,
+                        block = block, q = q)
+    combos <- utils::combn(measures, 2)
+    do.call(rbind, lapply(seq_len(ncol(combos)), function(k) {
+      overlap <- mapply(function(x, y) {
+        if (length(x) == 0 || length(y) == 0) return(NA_real_)
+        length(intersect(x, y)) / length(union(x, y))
+      }, neighbors[[combos[1, k]]], neighbors[[combos[2, k]]])
+      data.frame(measure_a = combos[1, k], measure_b = combos[2, k],
+                 overlap = mean(overlap, na.rm = TRUE),
+                 same = mean(overlap == 1, na.rm = TRUE),
+                 stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## Quantos rótulos têm mais de um vizinho empatado, ou nenhum, segundo cada medida.
+neighbor_ties <- function(sim, measures = measure_columns(sim)) {
+  by_dataset(sim, function(block) {
+    q <- max(c(block$i, block$j))
+    do.call(rbind, lapply(measures, function(id) {
+      size <- lengths(nearest_neighbors(block, id, q))
+      data.frame(measure = id, labels = q, tied = sum(size > 1), empty = sum(size == 0),
+                 stringsAsFactors = FALSE)
+    }))
+  })
+}
+
+## QP6. Estabilidade amostral: reamostra as instâncias com reposição, recalcula a
+## contingência e compara cada medida com o valor original, em todos os pares e por
+## tercil de frequência do rótulo mais raro. A leitura é do CSV completo do conjunto.
+bootstrap_pairs <- function(X, dataset) {
+  a <- crossprod(X)
+  positives <- diag(a)
+  idx <- which(upper.tri(a), arr.ind = TRUE, useNames = FALSE)
+  ab <- positives[idx[, 1]]
+  ac <- positives[idx[, 2]]
+  aa <- a[idx]
+  data.frame(dataset = dataset, i = idx[, 1], j = idx[, 2], a = aa, b = ab - aa,
+             c = ac - aa, d = nrow(X) - ab - ac + aa, n = nrow(X))
+}
+
+bootstrap_stability <- function(dataset, measures, replicates = 100,
+                                seed = RESAMPLE_SEED, k = TOP_SIZE) {
+  M <- label_matrix(dataset)
+  original <- similarities(bootstrap_pairs(M, dataset), as.list(measures))
+  stratum <- as.character(tercile_bands()(original$p_min))
+  strata <- c("Todos", TERCILE_LABELS)
+
+  set.seed(seed)
+  do.call(rbind, lapply(seq_len(replicates), function(r) {
+    X <- M[sample.int(nrow(M), replace = TRUE), , drop = FALSE]
+    resampled <- similarities(bootstrap_pairs(X, dataset), as.list(measures))
+    do.call(rbind, lapply(measures, function(id) {
+      x <- original[[id]]
+      y <- resampled[[id]]
+      spearman <- vapply(strata, function(s) {
+        keep <- if (s == "Todos") rep(TRUE, length(x)) else stratum %in% s
+        paired_spearman(x[keep], y[keep])
+      }, numeric(1))
+      data.frame(dataset = dataset, replicate = r, measure = id, stratum = strata,
+                 spearman = unname(spearman),
+                 top = c(top_overlap(x, y, k), rep(NA_real_, length(TERCILE_LABELS))),
                  stringsAsFactors = FALSE)
     }))
   }))

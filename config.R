@@ -34,8 +34,9 @@ OVERLEAF_IMGS_DIR <- Sys.getenv("SIMILARITY_OVERLEAF_IMGS", "")
 
 ## Os módulos de src/, na ordem de dependência.
 MODULES <- c("datasets", "properties", "contingency", "measures", "statistics",
-             "data", "compare", "synthetic", "selection", "theme", "plots",
-             "tables", "reports")
+             "data", "compare", "sensitivity", "interventions", "synthetic", "selection",
+             "theme",
+             "plots", "tables", "reports", "questions", "exploration")
 
 ## Carrega módulos de src/. Sem argumento, carrega todos, na ordem de dependência.
 load_modules <- function(...) {
