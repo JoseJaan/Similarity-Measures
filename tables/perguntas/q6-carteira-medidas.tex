@@ -1,0 +1,28 @@
+\begin{quadro}[!htb]
+	\centering
+	\caption{Síntese do comportamento das 8 medidas. A deriva e o Spearman vêm da inflação de ausência conjunta até 9 vezes o tamanho do conjunto; o viés é a correlação com a frequência dos rótulos sob independência; a fração junto ao máximo mede o colapso. Uma medida com viés próximo de zero, deriva próxima de zero e Spearman igual a um é indiferente tanto à frequência dos rótulos quanto ao tamanho do conjunto.}
+	\label{quad:q6_carteira_medidas}
+	\scriptsize
+	\begin{tabular}{|l|l|l|l|c|r|r|r|r|}
+		\hline
+		\bf Medida & \bf Família & \bf Fórmula & \bf Componente dominante & \bf Usa d & \bf Deriva & \bf Spearman & \bf Viés & \bf Junto ao máximo \\
+		\hline
+		Yule Q & Correlação & (ad - bc) / (ad + bc) & d (ausência conjunta) & sim & 0,980 & 0,997 & -0,016 & 0,006 \\
+		\hline
+		NMI (informação mútua) & Informação & I(i;j) / sqrt(H(i)H(j)) & d (ausência conjunta) & sim & 0,002 & 0,043 & -0,034 & 0,003 \\
+		\hline
+		Phi (Pearson-Heron I) & Correlação & (ad - bc) / sqrt((a + b)(a + c)(b + d)(c + d)) & d (ausência conjunta) & sim & 0,040 & 0,416 & -0,045 & 0,002 \\
+		\hline
+		Sokal-Michener & Casamento & (a + d) / n & d (ausência conjunta) & sim & 0,100 & 1,000 & -0,665 & 0,052 \\
+		\hline
+		Kulczynski II & Coocorrência & (a/2)(2a + b + c) / ((a + b)(a + c)) & a (coocorrência) & não & 0,000 & 1,000 & 0,677 & 0,002 \\
+		\hline
+		Ochiai (cosseno) & Coocorrência & a / sqrt((a + b)(a + c)) & a (coocorrência) & não & 0,000 & 1,000 & 0,863 & 0,003 \\
+		\hline
+		Russel-Rao & Inclusiva & a / n & a (coocorrência) & sim & -0,001 & 1,000 & 0,863 & 0,004 \\
+		\hline
+		Jaccard & Coocorrência & a / (a + b + c) & a (coocorrência) & não & 0,000 & 1,000 & 0,967 & 0,002 \\
+		\hline
+	\end{tabular}
+	\fonte{Elaborado pelo autor.}
+\end{quadro}

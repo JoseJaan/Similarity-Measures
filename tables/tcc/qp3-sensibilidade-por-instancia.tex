@@ -1,0 +1,21 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Perfil de sensibilidade das medidas aos termos da tabela de contingência. Deslocamento do valor da medida quando uma única instância é acrescentada à célula, padronizado pelo desvio padrão da medida no conjunto. Depende do tamanho da célula: em dados esparsos a é pequeno, e uma instância a mais em a pesa muito mais do que em d. As quatro colunas somam um. Mediana de 6 conjuntos de dados.}
+	\label{tab:qp3_sensibilidade_por_instancia}
+	\footnotesize
+	\begin{tabular}{l l r r r r l}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Família} & \linhadir{\bf a} & \linhadir{\bf b} & \linhadir{\bf c} & \linhadir{\bf d} & \bf Componente dominante \\
+		\hline
+		Russel-Rao & Inclusiva & 0,9996 & 0,0001 & 0,0001 & 0,0001 & a (coocorrência) \\
+		Jaccard & Coocorrência & 0,9993 & 0,0004 & 0,0004 & 0,0000 & a (coocorrência) \\
+		Ochiai (cosseno) & Coocorrência & 0,9988 & 0,0006 & 0,0006 & 0,0000 & a (coocorrência) \\
+		Yule Q & Correlação & 0,9986 & 0,0007 & 0,0006 & 0,0001 & a (coocorrência) \\
+		Phi (Pearson-Heron I) & Correlação & 0,9682 & 0,0128 & 0,0183 & 0,0007 & a (coocorrência) \\
+		NMI (informação mútua) & Informação & 0,9631 & 0,0149 & 0,0210 & 0,0009 & a (coocorrência) \\
+		Sokal-Michener & Casamento & 0,0330 & 0,4670 & 0,4670 & 0,0330 & b (só i) \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

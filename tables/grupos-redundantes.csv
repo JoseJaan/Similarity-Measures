@@ -1,0 +1,5 @@
+"group","size","mean_internal_rho","measures"
+5,3,1,"Sokal-Michener, Rogers-Tanimoto, Hamann"
+1,2,1,"Jaccard, Dice (Sorensen)"
+2,2,0.99837889866428,"Ochiai (cosseno), Sokal-Sneath V"
+3,2,0.993473487893599,"Simpson (overlap), Kulczynski II"

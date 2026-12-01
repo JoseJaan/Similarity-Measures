@@ -1,0 +1,22 @@
+\begin{table}[!htb]
+	\centering
+	\caption{Viés de frequência das medidas. A coluna sob independência é a correlação entre o valor que a medida daria a pares sem nenhuma associação e a frequência do rótulo mais raro do par: onde ela é alta, a medida responde à frequência e não à relação entre os rótulos. O deslocamento é a diferença com sinal entre o valor bruto e o corrigido, e mede o tamanho do artefato. A sobreposição é entre os 20 pares do topo antes e depois da correção por acaso. Mediana de 4 conjuntos de dados.}
+	\label{tab:q5_vies_frequencia}
+	\footnotesize
+	\begin{tabular}{l l r r r r r}
+		\hline
+		\linhadir{\bf Medida} & \linhadir{\bf Família} & \linhadir{\bf Valor bruto} & \linhadir{\bf Sob independência} & \linhadir{\bf Corrigido} & \linhadir{\bf Deslocamento} & \bf Topo em comum \\
+		\hline
+		Jaccard & Coocorrência & 0,6038 & 0,9672 & -0,5001 & 1,1039 & 0,4667 \\
+		Russel-Rao & Inclusiva & 0,6938 & 0,8632 & -0,5105 & 1,2044 & 0,3025 \\
+		Ochiai (cosseno) & Coocorrência & 0,5330 & 0,8631 & -0,4543 & 0,9873 & 0,5147 \\
+		Kulczynski II & Coocorrência & 0,4178 & 0,6774 & -0,3662 & 0,7840 & 0,5000 \\
+		Sokal-Michener & Casamento & -0,6524 & -0,6647 & -0,5105 & -0,1418 & 0,0128 \\
+		Phi (Pearson-Heron I) & Correlação & -0,4576 & -0,0453 & -0,4576 & 0,0000 & 1,0000 \\
+		NMI (informação mútua) & Informação & 0,4020 & -0,0340 & 0,4020 & 0,0000 & 1,0000 \\
+		Yule Q & Correlação & 0,0699 & -0,0158 & 0,0601 & 0,0098 & 1,0000 \\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\fonte{Elaborado pelo autor.}
+\end{table}

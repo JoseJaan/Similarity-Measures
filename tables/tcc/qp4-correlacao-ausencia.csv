@@ -1,0 +1,8 @@
+"measure","feature","median","min","max","datasets","same_sign"
+"Sokal-Michener","Ausência conjunta (d/n)",0.999386249189961,0.991546310952838,0.999906923754871,6,6
+"Russel-Rao","Ausência conjunta (d/n)",-0.610458884332991,-0.757472496736649,-0.115379758246095,6,6
+"Ochiai (cosseno)","Ausência conjunta (d/n)",-0.460992359021538,-0.60988690120961,-0.114338649596614,6,6
+"Jaccard","Ausência conjunta (d/n)",-0.442486555612784,-0.538089391887261,-0.114349488271845,6,6
+"Phi (Pearson-Heron I)","Ausência conjunta (d/n)",0.412617723724126,-0.131683218389258,0.849943832149692,6,5
+"NMI (informação mútua)","Ausência conjunta (d/n)",-0.405672755938232,-0.889010074868369,-0.070225952678703,6,6
+"Yule Q","Ausência conjunta (d/n)",-0.307605856690242,-0.417434495934764,-0.114148283673224,6,6
